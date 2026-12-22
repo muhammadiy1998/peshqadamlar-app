@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peshqadamlar hayoti</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            margin: 0;
+            padding: 16px 16px 80px 16px;
+            background-color: var(--tg-theme-bg-color, #f4f5f7);
+            color: var(--tg-theme-text-color, #1c1c1e);
+        }
+        h1 { font-size: 22px; margin-bottom: 12px; text-align: center; }
+        .search-box {
+            width: 100%; padding: 10px 14px; border-radius: 10px;
+            border: 1px solid #ccc; box-sizing: border-box; margin-bottom: 14px; font-size: 15px;
+        }
+        .tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 12px; }
+        .tab {
+            padding: 8px 14px; border-radius: 20px; border: none;
+            background: #e0e0e0; color: #333; font-size: 14px; cursor: pointer; white-space: nowrap;
+        }
+        .tab.active {
+            background: var(--tg-theme-button-color, #2481cc);
+            color: var(--tg-theme-button-text-color, #ffffff);
+        }
+        .card {
+            background: var(--tg-theme-secondary-bg-color, #ffffff);
+            border-radius: 12px; padding: 14px; margin-bottom: 12px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+        }
+        .card h3 { margin: 0 0 4px 0; font-size: 17px; }
+        .era { font-size: 12px; color: #666; margin-bottom: 8px; display: block; }
+        .badge {
+            display: inline-block; font-size: 12px; padding: 2px 8px;
+            border-radius: 6px; background: #eef4ff; color: #2481cc; margin-bottom: 6px;
+        }
+        .card p { margin: 0; font-size: 14px; line-height: 1.55; }
+        .option-btn {
+            display: block; width: 100%; text-align: left; padding: 10px 12px;
+            margin-top: 8px; border-radius: 8px; border: 1px solid #ddd;
+            background: #fafafa; font-size: 14px; cursor: pointer;
+        }
+        .option-btn.correct { background: #d4edda; border-color: #28a745; color: #155724; }
+        .option-btn.wrong { background: #f8d7da; border-color: #dc3545; color: #721c24; }
+        .quiz-score { text-align: center; font-size: 16px; font-weight: bold; margin: 14px 0; }
+        .bottom-nav {
+            position: fixed; bottom: 0; left: 0; right: 0;
+            display: flex; background: var(--tg-theme-secondary-bg-color, #ffffff);
+            border-top: 1px solid #ddd; padding: 10px; gap: 10px;
+        }
+        .nav-btn {
+            flex: 1; padding: 10px; border: none; border-radius: 10px;
+            font-size: 15px; font-weight: 600; cursor: pointer; background: #e9ecef; color: #333;
+        }
+        .nav-btn.active {
+            background: var(--tg-theme-button-color, #2481cc);
+            color: var(--tg-theme-button-text-color, #ffffff);
+        }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <h1>📚 Peshqadamlar hayoti</h1>
+
+    <div id="scholars-section">
+        <input type="text" id="search" class="search-box" placeholder="Olim ismini yoki asarini qidiring...">
+        <div class="tabs">
+            <button class="tab active" onclick="filterCategory('Barchasi', this)">Barchasi (10)</button>
+            <button class="tab" onclick="filterCategory('Sahobalar', this)">Sahobalar</button>
+            <button class="tab" onclick="filterCategory('Tobeinlar', this)">Tobeinlar</button>
+            <button class="tab" onclick="filterCategory('Faqihlar', this)">Faqihlar</button>
+            <button class="tab" onclick="filterCategory('Muhaddislar', this)">Muhaddislar</button>
+        </div>
+        <div id="list"></div>
+    </div>
+
+    <div id="quiz-section" class="hidden">
+        <div class="quiz-score" id="score-box">Natija: 0 / 10</div>
+        <div id="quiz-list"></div>
+        <button class="nav-btn active" style="width: 100%; margin-top: 10px;" onclick="renderQuiz()">🔄 Testni qayta boshlash</button>
+    </div>
+
+    <div class="bottom-nav">
+        <button id="nav-scholars" class="nav-btn active" onclick="switchSection('scholars')">📚 Olimlar</button>
+        <button id="nav-quiz" class="nav-btn" onclick="switchSection('quiz')">📝 Test (10)</button>
+    </div>
+
+    <script src="data.js"></script>
+    <script>
+        if (window.Telegram && window.Telegram.WebApp) {
+            window.Telegram.WebApp.expand();
+        }
+
+        let currentCategory = "Barchasi";
+        let score = 0;
+
+        function renderScholars() {
+            const query = document.getElementById("search").value.toLowerCase();
+            const list = document.getElementById("list");
+            list.innerHTML = "";
+
+            const filtered = scholars.filter(item => {
+                const matchCat = currentCategory === "Barchasi" || item.category === currentCategory;
+                const matchText =
+                    item.name.toLowerCase().includes(query) ||
+                    item.bio.toLowerCase().includes(query) ||
+                    item.era.toLowerCase().includes(query);
+                return matchCat && matchText;
+            });
+
+            if (filtered.length === 0) {
+                list.innerHTML = '<div class="card"><p>Hech narsa topilmadi.</p></div>';
+                return;
+            }
+
+            filtered.forEach(item => {
+                list.innerHTML += `
+                    <div class="card">
+                        <span class="badge">${item.category}</span>
+                        <h3>${item.name}</h3>
+                        <span class="era">🗓 ${item.era}</span>
+                        <p>${item.bio}</p>
+                    </div>
+                `;
+            });
+        }
+
+        function filterCategory(cat, btn) {
+            currentCategory = cat;
+            document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+            btn.classList.add("active");
+            renderScholars();
+        }
+
+        function renderQuiz() {
+            score = 0;
+            document.getElementById("score-box").innerText = `Natija: 0 / ${quizQuestions.length}`;
+            const quizList = document.getElementById("quiz-list");
+            quizList.innerHTML = "";
+
+            quizQuestions.forEach((q, qIndex) => {
+                let optionsHtml = "";
+                q.options.forEach((opt, oIndex) => {
+                    optionsHtml += `<button class="option-btn" onclick="checkAnswer(${qIndex}, ${oIndex}, this)">${opt}</button>`;
+                });
+
+                quizList.innerHTML += `
+                    <div class="card" id="q-card-${qIndex}">
+                        <h3>${qIndex + 1}. ${q.question}</h3>
+                        ${optionsHtml}
+                    </div>
+                `;
+            });
+        }
+
+        function checkAnswer(qIndex, oIndex, btn) {
+            const card = document.getElementById(`q-card-${qIndex}`);
+            if (card.dataset.answered) return;
+            card.dataset.answered = "true";
+
+            const correctIndex = quizQuestions[qIndex].correct;
+            const buttons = card.querySelectorAll(".option-btn");
+
+            if (oIndex === correctIndex) {
+                btn.classList.add("correct");
+                score++;
+            } else {
+                btn.classList.add("wrong");
+                buttons[correctIndex].classList.add("correct");
+            }
+
+            document.getElementById("score-box").innerText = `Natija: ${score} / ${quizQuestions.length}`;
+        }
+
+        function switchSection(section) {
+            document.getElementById("scholars-section").classList.toggle("hidden", section !== "scholars");
+            document.getElementById("quiz-section").classList.toggle("hidden", section !== "quiz");
+            document.getElementById("nav-scholars").classList.toggle("active", section === "scholars");
+            document.getElementById("nav-quiz").classList.toggle("active", section === "quiz");
+        }
+
+        document.getElementById("search").addEventListener("input", renderScholars);
+        renderScholars();
+        renderQuiz();
+    </script>
+</body>
+</html>
