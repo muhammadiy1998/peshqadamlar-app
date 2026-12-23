@@ -2,108 +2,158 @@
 <html lang="uz">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Peshqadamlar hayoti</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
-      /* Rishton sopoli va Moviy osmon — Kunduzgi rejim */
-      --bg: #F4F8FB;
-      --surface: #FFFFFF;
-      --surface-soft: #EDF5F9;
-      --lapis: #1B3B6F;
-      --lapis-dark: #12284D;
-      --turquoise: #0E8A8A;
-      --turquoise-light: #E6F6F6;
-      --gold: #F2A93B;
-      --gold-soft: #FFF6E6;
-      --gold-text: #9A5B00;
-      --text: #162338;
-      --text-muted: #5B6E87;
-      --border: #DCE7F0;
-      --success: #15803D;
-      --success-bg: #DCFCE7;
-      --danger: #DC2626;
-      --danger-bg: #FEE2E2;
-      --shadow: 0 8px 24px rgba(27, 59, 111, 0.08);
+      /* Buxoro qo‘lyozmasi va Oltin siyoh — Kunduzgi rejim (standart) */
+      --bg: #FAF3E3;
+      --surface: #FFFBF2;
+      --surface-soft: #F5EAD4;
+      --primary: #7D1F24;
+      --primary-dark: #541216;
+      --primary-soft: rgba(125, 31, 36, 0.09);
+      --gold: #C99738;
+      --gold-light: #E4B858;
+      --gold-soft: #FBF1D9;
+      --gold-text: #8A5D10;
+      --border: #DFC389;
+      --border-soft: rgba(201, 151, 56, 0.34);
+      --text: #352015;
+      --text-secondary: #533A2A;
+      --text-muted: #7C614D;
+      --success: #1F6F3D;
+      --success-bg: #E5F5EB;
+      --danger: #A6262C;
+      --danger-bg: #FDECEC;
+      --shadow: 0 8px 22px rgba(84, 18, 22, 0.08);
+      --shadow-sm: 0 3px 10px rgba(84, 18, 22, 0.06);
       --radius: 18px;
+      --serif: Georgia, "Palatino Linotype", "Book Antiqua", Palatino, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     }
 
     body.dark {
-      /* Tungi rejim — To'q Samarqand osmoni */
-      --bg: #0B1324;
-      --surface: #132038;
-      --surface-soft: #1B2C4B;
-      --lapis: #1E3A6D;
-      --lapis-dark: #0F1E3A;
-      --turquoise: #14B8A6;
-      --turquoise-light: rgba(20, 184, 166, 0.14);
-      --gold: #F5B951;
-      --gold-soft: rgba(245, 185, 81, 0.14);
-      --gold-text: #FCD38D;
-      --text: #F1F5F9;
-      --text-muted: #94A3B8;
-      --border: #233554;
-      --success: #4ADE80;
-      --success-bg: rgba(74, 222, 128, 0.14);
-      --danger: #F87171;
-      --danger-bg: rgba(248, 113, 113, 0.14);
-      --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      /* Buxoro qo‘lyozmasi — Kechki rejim */
+      --bg: #15100C;
+      --surface: #221914;
+      --surface-soft: #2D211A;
+      --primary: #8F282E;
+      --primary-dark: #591519;
+      --primary-soft: rgba(143, 40, 46, 0.22);
+      --gold: #DDA94B;
+      --gold-light: #F2CA74;
+      --gold-soft: rgba(221, 169, 75, 0.14);
+      --gold-text: #F2CA74;
+      --border: #4D3928;
+      --border-soft: rgba(221, 169, 75, 0.26);
+      --text: #F6EBD8;
+      --text-secondary: #E5D4BA;
+      --text-muted: #BFA88B;
+      --success: #5ED388;
+      --success-bg: rgba(94, 211, 136, 0.14);
+      --danger: #F28B82;
+      --danger-bg: rgba(242, 139, 130, 0.15);
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+      --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.28);
     }
 
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+    }
 
     body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
-      background: var(--bg);
+      font-family: var(--sans);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(rgba(201, 151, 56, 0.08) 1px, transparent 1px);
+      background-size: 22px 22px;
       color: var(--text);
-      padding-bottom: 88px;
-      transition: background 0.25s ease, color 0.25s ease;
-      line-height: 1.5;
+      padding-bottom: calc(92px + var(--tg-safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)));
+      line-height: 1.55;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
-    /* Subtle Rishton islimiy top pattern */
+    body.dark {
+      background-image:
+        radial-gradient(rgba(221, 169, 75, 0.05) 1px, transparent 1px);
+    }
+
+    h1, h2, h3, .serif {
+      font-family: var(--serif);
+    }
+
+    /* ==================== TOPBAR (SAFE-AREA AWARE) ==================== */
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 40;
-      background: linear-gradient(135deg, var(--lapis-dark), var(--lapis));
-      color: #fff;
-      padding: 12px 16px;
+      z-index: 50;
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+      color: #FFF9EC;
+      padding-top: calc(10px + var(--tg-safe-area-inset-top, env(safe-area-inset-top, 0px)) + var(--tg-content-safe-area-inset-top, 0px));
+      padding-right: 12px;
+      padding-bottom: 11px;
+      padding-left: 12px;
+      border-bottom: 2px solid var(--gold);
+      box-shadow: 0 4px 18px rgba(54, 12, 16, 0.28);
+    }
+
+    .topbar-inner {
+      max-width: 580px;
+      margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      box-shadow: 0 4px 16px rgba(18, 40, 77, 0.22);
+      gap: 8px;
     }
 
     .topbar-left {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       min-width: 0;
+      flex: 1;
     }
 
     .back-btn {
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      color: #fff;
+      flex-shrink: 0;
       width: 34px;
       height: 34px;
       border-radius: 10px;
+      border: 1px solid rgba(228, 184, 88, 0.5);
+      background: rgba(255, 248, 230, 0.12);
+      color: #FFF9EC;
+      font-size: 18px;
+      font-weight: 700;
       display: none;
       align-items: center;
       justify-content: center;
-      font-size: 18px;
       cursor: pointer;
     }
 
-    .back-btn.visible { display: flex; }
+    .back-btn.visible {
+      display: flex;
+    }
+
+    .brand-meta {
+      min-width: 0;
+      flex: 1;
+    }
 
     .brand-title {
+      font-family: var(--serif);
       font-size: 16px;
       font-weight: 700;
       letter-spacing: 0.2px;
+      color: #FFFBF0;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -111,146 +161,250 @@
 
     .brand-sub {
       font-size: 11px;
-      color: rgba(255, 255, 255, 0.78);
+      color: #F2D79D;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .theme-btn {
-      background: rgba(255, 255, 255, 0.15);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      color: #fff;
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
+    .topbar-actions {
       display: flex;
       align-items: center;
       gap: 6px;
+      flex-shrink: 0;
     }
 
+    .tool-btn {
+      height: 33px;
+      min-width: 33px;
+      padding: 0 9px;
+      border-radius: 10px;
+      border: 1px solid rgba(228, 184, 88, 0.52);
+      background: rgba(255, 248, 230, 0.13);
+      color: #FFF9EC;
+      font-family: var(--sans);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.18s ease, transform 0.12s ease;
+    }
+
+    .tool-btn:active {
+      transform: scale(0.95);
+    }
+
+    .tool-btn.script-btn {
+      padding: 0 10px;
+      letter-spacing: 0.2px;
+      color: #FFE7AC;
+    }
+
+    /* ==================== CONTAINER ==================== */
     .container {
-      max-width: 560px;
+      max-width: 580px;
       margin: 0 auto;
       padding: 14px;
     }
 
-    /* Hero Banner — Peshtoq & Islimiy spirit */
+    /* ==================== BUKHARA MANUSCRIPT HERO ==================== */
     .hero-card {
       position: relative;
       overflow: hidden;
-      background: linear-gradient(135deg, #1B3B6F 0%, #0E8A8A 100%);
-      color: #fff;
+      background: linear-gradient(145deg, var(--primary-dark) 0%, var(--primary) 62%, #6B1A20 100%);
+      color: #FFFBF2;
       border-radius: 22px;
       padding: 18px;
-      border: 1.5px solid rgba(242, 169, 59, 0.45);
-      box-shadow: var(--shadow);
+      border: 1.5px solid var(--gold);
+      box-shadow: inset 0 0 0 4px rgba(228, 184, 88, 0.18), var(--shadow);
       margin-bottom: 14px;
     }
 
-    .hero-card::before {
-      content: "";
+    .hero-shamsa-bg {
       position: absolute;
-      inset: 0;
-      background-image: radial-gradient(circle at 90% 15%, rgba(242, 169, 59, 0.22) 0%, transparent 45%),
-                        radial-gradient(circle at 10% 90%, rgba(255, 255, 255, 0.12) 0%, transparent 40%);
+      right: -34px;
+      top: -34px;
+      width: 155px;
+      height: 155px;
+      opacity: 0.15;
       pointer-events: none;
     }
 
     .hero-top {
       position: relative;
+      z-index: 2;
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 12px;
+      gap: 10px;
     }
 
     .hero-greeting {
-      font-size: 20px;
-      font-weight: 800;
-      margin: 0 0 2px;
+      font-size: 19px;
+      font-weight: 700;
+      margin: 0 0 4px;
+      line-height: 1.25;
+      color: #FFFBF2;
     }
 
     .hero-slogan {
       font-size: 12.5px;
-      color: rgba(255, 255, 255, 0.86);
-      margin: 0 0 10px;
+      color: #F3DEC0;
+      margin: 0 0 12px;
     }
 
-    /* 8-pointed Eastern Star Badge */
-    .star-badge {
+    .shamsa-badge {
       flex-shrink: 0;
-      background: linear-gradient(135deg, #F7C96E, #E29422);
-      color: #3B2200;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-width: 82px;
+      padding: 7px 9px;
       border-radius: 14px;
-      text-align: center;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      background: linear-gradient(145deg, #F0CB73, #C99738);
+      color: #351E08;
       border: 1.5px solid #FFF2CC;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      text-align: center;
+    }
+
+    .shamsa-badge svg {
+      width: 24px;
+      height: 24px;
+      margin-bottom: 2px;
+    }
+
+    .shamsa-badge span {
+      font-size: 10.5px;
+      font-weight: 800;
+      line-height: 1.15;
     }
 
     .hero-pills {
       position: relative;
+      z-index: 2;
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 7px;
       margin-bottom: 12px;
     }
 
     .pill {
-      background: rgba(255, 255, 255, 0.16);
-      backdrop-filter: blur(4px);
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
       padding: 5px 10px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
+      background: rgba(255, 248, 232, 0.14);
+      border: 1px solid rgba(228, 184, 88, 0.35);
+      color: #FFF8EA;
     }
 
     .pill.gold {
-      background: rgba(242, 169, 59, 0.25);
-      border-color: rgba(242, 169, 59, 0.55);
-      color: #FFE4AD;
+      background: rgba(228, 184, 88, 0.24);
+      border-color: rgba(242, 202, 116, 0.65);
+      color: #FFE9B2;
     }
 
     .progress-wrap {
       position: relative;
+      z-index: 2;
     }
 
     .progress-meta {
       display: flex;
       justify-content: space-between;
       font-size: 11.5px;
-      color: rgba(255, 255, 255, 0.9);
+      color: #F4E0BE;
       margin-bottom: 5px;
     }
 
     .progress-bar {
       height: 8px;
-      background: rgba(255, 255, 255, 0.2);
+      background: rgba(255, 248, 232, 0.2);
       border-radius: 999px;
       overflow: hidden;
     }
 
     .progress-fill {
       height: 100%;
-      background: linear-gradient(90deg, #F7C96E, #F2A93B);
+      background: linear-gradient(90deg, #E4B858, #F7D88B);
       border-radius: 999px;
-      transition: width 0.4s ease;
+      transition: width 0.35s ease;
     }
 
-    /* Featured Daily Story Banner */
+    /* ==================== LIVE SEARCH ==================== */
+    .search-box {
+      position: relative;
+      margin-bottom: 13px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 11px 38px 11px 38px;
+      border-radius: 15px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 13.5px;
+      outline: none;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(201, 151, 56, 0.18);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 15px;
+      pointer-events: none;
+      opacity: 0.75;
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 9px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: none;
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      font-size: 13px;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .search-clear.visible {
+      display: flex;
+    }
+
+    /* ==================== DAILY STORY BANNER ==================== */
     .daily-banner {
-      background: linear-gradient(135deg, #FFF3D6, #FFE3A8);
-      color: #3D2500;
-      border: 1.5px solid #F2A93B;
+      position: relative;
+      background: linear-gradient(135deg, var(--surface) 0%, var(--surface-soft) 100%);
+      border: 1.5px solid var(--gold);
+      box-shadow: inset 0 0 0 3px rgba(201, 151, 56, 0.12), var(--shadow-sm);
       border-radius: 18px;
       padding: 13px 14px;
       display: flex;
@@ -259,111 +413,170 @@
       gap: 10px;
       margin-bottom: 16px;
       cursor: pointer;
-      box-shadow: 0 6px 18px rgba(242, 169, 59, 0.18);
     }
 
-    body.dark .daily-banner {
-      background: linear-gradient(135deg, #3A2B12, #4E3714);
-      color: #FFE8B6;
-      border-color: rgba(245, 185, 81, 0.5);
+    .daily-label {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--primary);
+      background: var(--gold-soft);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+
+    body.dark .daily-label {
+      color: var(--gold-light);
     }
 
     .daily-title {
-      font-size: 14px;
-      font-weight: 800;
+      font-family: var(--serif);
+      font-size: 14.5px;
+      font-weight: 700;
       margin: 0 0 2px;
+      color: var(--text);
     }
 
     .daily-sub {
       font-size: 12px;
-      opacity: 0.85;
+      color: var(--text-muted);
       margin: 0;
     }
 
     .daily-cta {
       flex-shrink: 0;
-      background: var(--turquoise);
-      color: #fff;
-      border: none;
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #FFFBF2;
+      border: 1px solid var(--gold);
       border-radius: 12px;
       padding: 8px 12px;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
+      cursor: pointer;
     }
 
-    /* Section Title with Ornamental Divider */
+    /* ==================== SECTION HEAD WITH SHAMSA DIVIDER ==================== */
     .section-head {
       text-align: center;
-      margin: 6px 0 12px;
+      margin: 8px 0 12px;
     }
 
     .section-head h2 {
-      margin: 0;
-      font-size: 17px;
-      font-weight: 800;
-      color: var(--lapis);
+      margin: 0 0 4px;
+      font-size: 16.5px;
+      color: var(--primary);
+      letter-spacing: 0.2px;
     }
 
-    body.dark .section-head h2 { color: #E2E8F0; }
+    body.dark .section-head h2 {
+      color: var(--gold-light);
+    }
 
     .ornament {
-      display: inline-flex;
+      display: flex;
       align-items: center;
-      gap: 6px;
-      margin-top: 3px;
-      color: var(--turquoise);
-      font-size: 11px;
+      justify-content: center;
+      gap: 8px;
+      color: var(--gold);
+      font-size: 12px;
     }
 
-    .ornament::before, .ornament::after {
+    .ornament::before,
+    .ornament::after {
       content: "";
-      width: 36px;
       height: 1.5px;
+      width: 58px;
       background: linear-gradient(90deg, transparent, var(--gold), transparent);
     }
 
-    /* 2-Column Category Grid (Peshtoq Arch Cards) */
+    /* ==================== CATEGORIES GRID (2 COLUMNS) ==================== */
     .cat-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 11px;
     }
 
     .cat-card {
+      position: relative;
       background: var(--surface);
       border: 1.5px solid var(--border);
-      border-radius: 18px;
-      padding: 13px 12px;
-      box-shadow: var(--shadow);
-      cursor: pointer;
+      border-radius: var(--radius);
+      padding: 14px 12px 12px;
+      box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.15s ease, border-color 0.2s ease;
-      position: relative;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.2s ease;
       overflow: hidden;
     }
 
-    .cat-card:active { transform: scale(0.97); }
+    .cat-card::before {
+      content: "";
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      width: 14px;
+      height: 14px;
+      border-top: 1.5px solid var(--gold);
+      border-right: 1.5px solid var(--gold);
+      border-top-right-radius: 6px;
+      opacity: 0.65;
+      pointer-events: none;
+    }
 
-    .cat-arch {
-      width: 46px;
-      height: 50px;
-      border-radius: 23px 23px 10px 10px;
-      background: var(--turquoise-light);
-      border: 1.5px solid rgba(14, 138, 138, 0.28);
+    .cat-card::after {
+      content: "";
+      position: absolute;
+      bottom: 5px;
+      left: 5px;
+      width: 14px;
+      height: 14px;
+      border-bottom: 1.5px solid var(--gold);
+      border-left: 1.5px solid var(--gold);
+      border-bottom-left-radius: 6px;
+      opacity: 0.65;
+      pointer-events: none;
+    }
+
+    .cat-card:active {
+      transform: scale(0.98);
+    }
+
+    .cat-card.quiz-card {
+      background: linear-gradient(155deg, var(--surface) 0%, var(--gold-soft) 100%);
+      border-color: var(--gold);
+    }
+
+    .cat-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 22px;
+      font-size: 20px;
       margin-bottom: 9px;
+      color: var(--primary);
+    }
+
+    body.dark .cat-icon {
+      color: var(--gold-light);
     }
 
     .cat-title {
+      font-family: var(--serif);
       font-size: 14.5px;
-      font-weight: 800;
+      font-weight: 700;
       margin: 0 0 3px;
       color: var(--text);
+      line-height: 1.25;
     }
 
     .cat-sub {
@@ -377,41 +590,27 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      gap: 4px;
+      padding-top: 7px;
+      border-top: 1px dashed var(--border-soft);
+      font-size: 11px;
     }
 
     .cat-count {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--turquoise);
+      color: var(--text-muted);
+      font-weight: 600;
     }
 
     .cat-btn {
-      background: var(--turquoise);
-      color: #fff;
-      border: none;
-      border-radius: 999px;
-      padding: 5px 11px;
-      font-size: 11.5px;
-      font-weight: 700;
+      color: var(--primary);
+      font-weight: 800;
     }
 
-    .cat-card.quiz-card {
-      background: var(--gold-soft);
-      border-color: rgba(242, 169, 59, 0.55);
+    body.dark .cat-btn {
+      color: var(--gold-light);
     }
 
-    .cat-card.quiz-card .cat-arch {
-      background: rgba(242, 169, 59, 0.22);
-      border-color: rgba(242, 169, 59, 0.5);
-    }
-
-    .cat-card.quiz-card .cat-btn {
-      background: var(--gold);
-      color: #3B2200;
-    }
-
-    /* List Cards (Subgroups & Scholars) */
+    /* ==================== LIST CARDS (SUBGROUPS & SCHOLARS) ==================== */
     .list-stack {
       display: flex;
       flex-direction: column;
@@ -419,41 +618,55 @@
     }
 
     .item-card {
+      position: relative;
       background: var(--surface);
       border: 1.5px solid var(--border);
       border-radius: 16px;
       padding: 13px 14px;
+      box-shadow: var(--shadow-sm);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      box-shadow: var(--shadow);
+      gap: 10px;
       cursor: pointer;
+      transition: transform 0.14s ease;
     }
 
-    .item-card:active { transform: scale(0.985); }
+    .item-card:active {
+      transform: scale(0.985);
+    }
+
+    .item-main {
+      min-width: 0;
+      flex: 1;
+    }
 
     .item-badge {
       display: inline-block;
       font-size: 10.5px;
       font-weight: 700;
+      color: var(--gold-text);
+      background: var(--gold-soft);
+      border: 1px solid var(--border-soft);
       padding: 2px 8px;
       border-radius: 999px;
-      background: var(--gold-soft);
-      color: var(--gold-text);
       margin-bottom: 4px;
     }
 
     .item-title {
+      font-family: var(--serif);
       font-size: 15px;
-      font-weight: 800;
-      margin: 0 0 2px;
+      font-weight: 700;
+      margin: 0 0 3px;
+      color: var(--text);
+      line-height: 1.3;
     }
 
     .item-sub {
       font-size: 12px;
       color: var(--text-muted);
       margin: 0;
+      line-height: 1.38;
     }
 
     .status-chip {
@@ -462,176 +675,339 @@
       font-weight: 700;
       padding: 6px 10px;
       border-radius: 10px;
-      background: var(--turquoise-light);
-      color: var(--turquoise);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    body.dark .status-chip {
+      color: var(--gold-light);
     }
 
     .status-chip.done {
       background: var(--success-bg);
+      border-color: rgba(31, 111, 61, 0.35);
       color: var(--success);
     }
 
-    /* Scholar Detail View */
+    /* ==================== TABS & CONTENT CARDS ==================== */
     .tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
-      margin-bottom: 12px;
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      padding: 5px;
+      border-radius: 15px;
+      margin-bottom: 13px;
     }
 
     .tab-btn {
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      color: var(--text);
-      border-radius: 14px;
-      padding: 10px 8px;
-      font-size: 12.5px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--sans);
+      font-size: 13px;
       font-weight: 700;
+      padding: 9px 8px;
+      border-radius: 11px;
       cursor: pointer;
-      text-align: center;
+      transition: all 0.2s ease;
     }
 
     .tab-btn.active {
-      background: var(--turquoise);
-      border-color: var(--turquoise);
-      color: #fff;
-      box-shadow: 0 6px 16px rgba(14, 138, 138, 0.25);
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #FFFBF2;
+      box-shadow: 0 3px 10px rgba(84, 18, 22, 0.22);
     }
 
     .content-card {
+      position: relative;
       background: var(--surface);
       border: 1.5px solid var(--border);
       border-radius: 18px;
       padding: 16px;
-      box-shadow: var(--shadow);
-      margin-bottom: 12px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 13px;
     }
 
     .content-card h3 {
-      margin: 0 0 8px;
-      font-size: 15.5px;
-      color: var(--lapis);
+      margin: 0 0 10px;
+      font-size: 16px;
+      color: var(--primary);
+      line-height: 1.35;
     }
 
-    body.dark .content-card h3 { color: #7DD3FC; }
+    body.dark .content-card h3 {
+      color: var(--gold-light);
+    }
 
     .info-row {
-      font-size: 13.5px;
-      margin: 0 0 8px;
+      margin: 0 0 9px;
+      font-size: 13.8px;
+      color: var(--text-secondary);
+      line-height: 1.62;
     }
 
-    .info-row strong { color: var(--turquoise); }
+    .info-row strong {
+      color: var(--text);
+    }
 
     .fact-box {
-      background: var(--gold-soft);
+      background: var(--surface-soft);
       border-left: 4px solid var(--gold);
+      border-top: 1px solid var(--border-soft);
+      border-right: 1px solid var(--border-soft);
+      border-bottom: 1px solid var(--border-soft);
       border-radius: 12px;
-      padding: 11px 12px;
-      font-size: 13px;
-      margin-top: 10px;
+      padding: 11px 13px;
+      font-size: 13.3px;
+      color: var(--text);
+      margin-top: 12px;
+      line-height: 1.55;
+    }
+
+    .lesson-box {
+      background: var(--gold-soft);
+      border: 1.5px solid var(--gold);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 13.3px;
+      color: var(--text);
+      margin-top: 12px;
+      line-height: 1.55;
     }
 
     .quote-box {
-      background: var(--turquoise-light);
-      border-left: 4px solid var(--turquoise);
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
       border-radius: 12px;
-      padding: 11px 12px;
-      font-size: 13.5px;
-      font-style: italic;
+      padding: 12px 14px;
       margin: 12px 0;
+      font-family: var(--serif);
+      font-size: 14px;
+      color: var(--text);
+      line-height: 1.6;
     }
 
-    .action-row {
+    .quote-source {
+      display: inline-block;
+      margin-top: 6px;
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold-text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    /* ==================== BUTTONS & NAV ==================== */
+    .action-stack {
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      margin-top: 12px;
+      gap: 9px;
+      margin-top: 10px;
     }
 
     .btn-primary {
       width: 100%;
-      background: linear-gradient(135deg, #F2A93B, #E08E1B);
-      color: #3B2200;
-      border: none;
+      border: 1.5px solid var(--gold);
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #FFFBF2;
+      font-family: var(--sans);
+      font-size: 13.8px;
+      font-weight: 700;
+      padding: 12px 14px;
       border-radius: 14px;
-      padding: 13px 16px;
-      font-size: 14.5px;
-      font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 6px 16px rgba(242, 169, 59, 0.28);
+      box-shadow: 0 5px 14px rgba(84, 18, 22, 0.22);
     }
 
     .btn-secondary {
       width: 100%;
-      background: var(--turquoise);
-      color: #fff;
-      border: none;
-      border-radius: 14px;
-      padding: 12px 16px;
-      font-size: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 13.5px;
       font-weight: 700;
+      padding: 11px 14px;
+      border-radius: 14px;
       cursor: pointer;
     }
 
     .btn-secondary.done {
       background: var(--success-bg);
+      border-color: rgba(31, 111, 61, 0.45);
       color: var(--success);
-      border: 1.5px solid var(--success);
     }
 
-    /* Quiz UI */
+    .prev-next-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin-top: 10px;
+    }
+
+    .nav-step-btn {
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 10px 10px;
+      border-radius: 13px;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-step-btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    /* ==================== QUIZ OPTIONS ==================== */
     .quiz-option {
       width: 100%;
       text-align: left;
       background: var(--surface-soft);
       border: 1.5px solid var(--border);
       color: var(--text);
-      border-radius: 13px;
-      padding: 12px 14px;
+      font-family: var(--sans);
       font-size: 13.5px;
       font-weight: 600;
-      margin-bottom: 8px;
+      padding: 12px 13px;
+      border-radius: 13px;
+      margin-bottom: 9px;
       cursor: pointer;
-      transition: all 0.15s ease;
+      line-height: 1.4;
+      transition: all 0.16s ease;
+    }
+
+    .quiz-option:disabled {
+      cursor: default;
     }
 
     .quiz-option.correct {
       background: var(--success-bg);
       border-color: var(--success);
       color: var(--success);
+      font-weight: 700;
     }
 
     .quiz-option.wrong {
       background: var(--danger-bg);
       border-color: var(--danger);
       color: var(--danger);
+      font-weight: 700;
     }
 
-    /* Toggle Switch for Reminders */
+    /* ==================== LEADERBOARD ==================== */
+    .rank-row {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 15px;
+      padding: 11px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 9px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .rank-row.me {
+      border-color: var(--gold);
+      background: linear-gradient(135deg, var(--surface), var(--gold-soft));
+      box-shadow: inset 0 0 0 1px var(--gold), var(--shadow-sm);
+    }
+
+    .rank-num {
+      width: 32px;
+      text-align: center;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    body.dark .rank-num {
+      color: var(--gold-light);
+    }
+
+    /* ==================== CABINET SWITCHES & STATS ==================== */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+      margin-bottom: 13px;
+    }
+
+    .stat-tile {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 15px;
+      padding: 12px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-val {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    body.dark .stat-val {
+      color: var(--gold-light);
+    }
+
+    .stat-lbl {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
     .switch-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
       padding: 10px 0;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px dashed var(--border-soft);
     }
 
-    .switch-row:last-child { border-bottom: none; }
+    .switch-row:last-of-type {
+      border-bottom: none;
+    }
 
     .switch {
       position: relative;
+      display: inline-block;
       width: 46px;
       height: 26px;
+      flex-shrink: 0;
     }
 
-    .switch input { opacity: 0; width: 0; height: 0; }
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
 
     .slider {
       position: absolute;
       inset: 0;
+      cursor: pointer;
       background: var(--border);
       border-radius: 999px;
-      cursor: pointer;
       transition: 0.25s;
     }
 
@@ -642,744 +1018,1349 @@
       height: 20px;
       left: 3px;
       bottom: 3px;
-      background: #fff;
+      background: #FFFBF2;
       border-radius: 50%;
       transition: 0.25s;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
     }
 
-    input:checked + .slider { background: var(--turquoise); }
-    input:checked + .slider::before { transform: translateX(20px); }
-
-    /* Leaderboard */
-    .rank-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 11px 13px;
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
-      margin-bottom: 8px;
+    .switch input:checked + .slider {
+      background: var(--primary);
     }
 
-    .rank-row.me {
-      border-color: var(--turquoise);
-      background: var(--turquoise-light);
+    .switch input:checked + .slider::before {
+      transform: translateX(20px);
     }
 
-    .rank-num {
-      width: 30px;
-      height: 30px;
-      border-radius: 10px;
-      background: var(--surface-soft);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 13px;
-      margin-right: 10px;
+    .setting-pills {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
     }
 
-    /* Floating Bottom Nav */
+    /* ==================== FLOATING BOTTOM NAVIGATION ==================== */
     .bottom-nav {
       position: fixed;
-      bottom: 12px;
       left: 50%;
       transform: translateX(-50%);
-      width: calc(100% - 24px);
-      max-width: 536px;
+      bottom: calc(10px + var(--tg-safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)));
+      width: calc(100% - 22px);
+      max-width: 556px;
+      z-index: 45;
       background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: 22px;
+      border: 1.5px solid var(--gold);
+      border-radius: 20px;
       padding: 6px;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      box-shadow: 0 10px 30px rgba(18, 40, 77, 0.16);
-      z-index: 50;
+      gap: 4px;
+      box-shadow: 0 10px 28px rgba(53, 32, 21, 0.22);
+    }
+
+    body.dark .bottom-nav {
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
     }
 
     .nav-item {
       border: none;
       background: transparent;
       color: var(--text-muted);
-      border-radius: 16px;
-      padding: 7px 4px;
+      font-family: var(--sans);
       font-size: 11px;
       font-weight: 700;
+      padding: 6px 4px;
+      border-radius: 14px;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 3px;
+      gap: 2px;
+      transition: background 0.18s ease, color 0.18s ease;
     }
 
-    .nav-item span.ico { font-size: 18px; }
+    .nav-item .nav-ic {
+      font-size: 17px;
+      line-height: 1.1;
+    }
 
     .nav-item.active {
-      background: var(--turquoise);
-      color: #fff;
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #FFFBF2;
     }
 
+    /* ==================== TOAST ==================== */
     .toast {
       position: fixed;
-      top: 68px;
       left: 50%;
-      transform: translateX(-50%) translateY(-20px);
-      background: var(--lapis-dark);
-      color: #fff;
+      bottom: calc(84px + var(--tg-safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)));
+      transform: translate(-50%, 16px);
+      background: var(--primary-dark);
+      color: #FFFBF2;
+      border: 1.5px solid var(--gold);
       padding: 10px 16px;
-      border-radius: 12px;
+      border-radius: 999px;
       font-size: 13px;
       font-weight: 700;
       opacity: 0;
       pointer-events: none;
-      transition: all 0.25s ease;
-      z-index: 100;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 70;
+      max-width: 90%;
+      text-align: center;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3);
     }
 
     .toast.show {
       opacity: 1;
-      transform: translateX(-50%) translateY(0);
+      transform: translate(-50%, 0);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 26px 14px;
+      background: var(--surface);
+      border: 1.5px dashed var(--border);
+      border-radius: 16px;
+      color: var(--text-muted);
+      font-size: 13.5px;
     }
   </style>
 </head>
 <body>
+  <!-- TOPBAR -->
   <header class="topbar">
-    <div class="topbar-left">
-      <button id="backBtn" class="back-btn" aria-label="Orqaga">←</button>
-      <div style="min-width:0">
-        <div id="topTitle" class="brand-title">Peshqadamlar hayoti</div>
-        <div id="topSub" class="brand-sub">Ilm va ma’rifat yo‘lida</div>
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <button class="back-btn" id="backBtn" aria-label="Orqaga">←</button>
+        <div class="brand-meta">
+          <div class="brand-title" id="topTitle">Peshqadamlar hayoti</div>
+          <div class="brand-sub" id="topSub">Ilm va ma’rifat xazinasi</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button class="tool-btn script-btn" id="scriptBtn" title="Lotin / Kirill">Ўзб</button>
+        <button class="tool-btn" id="fsBtn" title="To‘liq ekran">⛶</button>
+        <button class="tool-btn" id="themeBtn" title="Kunduzgi / Kechki rejim">🌙</button>
       </div>
     </div>
-    <button id="themeBtn" class="theme-btn">🌙 Tun</button>
   </header>
 
-  <main id="app" class="container"></main>
+  <!-- MAIN APP -->
+  <main class="container" id="app"></main>
 
-  <nav class="bottom-nav">
-    <button class="nav-item active" data-nav="home"><span class="ico">🏠</span>Asosiy</button>
-    <button class="nav-item" data-nav="tests"><span class="ico">📝</span>Sinovlar</button>
-    <button class="nav-item" data-nav="rating"><span class="ico">🏆</span>Reyting</button>
-    <button class="nav-item" data-nav="cabinet"><span class="ico">👤</span>Kabinet</button>
+  <!-- FLOATING BOTTOM NAVIGATION -->
+  <nav class="bottom-nav" aria-label="Asosiy navigatsiya">
+    <button class="nav-item active" data-nav="home">
+      <span class="nav-ic">🕌</span>
+      <span class="nav-lbl" data-label="Asosiy">Asosiy</span>
+    </button>
+    <button class="nav-item" data-nav="tests">
+      <span class="nav-ic">📝</span>
+      <span class="nav-lbl" data-label="Sinovlar">Sinovlar</span>
+    </button>
+    <button class="nav-item" data-nav="rating">
+      <span class="nav-ic">🏆</span>
+      <span class="nav-lbl" data-label="Reyting">Reyting</span>
+    </button>
+    <button class="nav-item" data-nav="cabinet">
+      <span class="nav-ic">👤</span>
+      <span class="nav-lbl" data-label="Kabinet">Kabinet</span>
+    </button>
   </nav>
 
-  <div id="toast" class="toast"></div>
+  <!-- TOAST -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="data.js"></script>
   <script>
-    // Telegram WebApp Init
-    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
-    if (tg) {
-      tg.ready();
-      tg.expand();
-    }
+    (function () {
+      "use strict";
 
-    const STORAGE_KEY = "peshqadamlar_v2_state";
-    const defaultState = {
-      theme: "light",
-      points: 0,
-      readIds: [],
-      correctQ: [],
-      wrongQ: [],
-      streak: 1,
-      lastVisit: new Date().toDateString(),
-      reminders: { morning: true, evening: true }
-    };
-
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return { ...defaultState };
-        const parsed = JSON.parse(raw);
-        return { ...defaultState, ...parsed, reminders: { ...defaultState.reminders, ...(parsed.reminders || {}) } };
-      } catch {
-        return { ...defaultState };
+      /* ==================== TELEGRAM WEBAPP INIT ==================== */
+      const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+      if (tg) {
+        try {
+          tg.ready();
+          tg.expand();
+        } catch (e) {}
       }
-    }
 
-    let state = loadState();
+      /* ==================== UZBEK LATIN -> CYRILLIC ENGINE ==================== */
+      function toCyrillic(input) {
+        if (input === null || input === undefined) return "";
+        let s = String(input);
 
-    // Update daily streak
-    const todayStr = new Date().toDateString();
-    if (state.lastVisit !== todayStr) {
-      state.streak = (state.streak || 1) + 1;
-      state.lastVisit = todayStr;
-      saveState();
-    }
+        // 1. O‘/o‘ va G‘/g‘ (yo‘l -> йўл, g‘or -> ғор bo‘lishi uchun birinchi bajariladi)
+        s = s.replace(/O[‘ʻ'’]/g, "Ў").replace(/o[‘ʻ'’]/g, "ў");
+        s = s.replace(/G[‘ʻ'’]/g, "Ғ").replace(/g[‘ʻ'’]/g, "ғ");
 
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    }
+        // 2. s’h -> сҳ (masalan: Is’hoq -> Исҳоқ)
+        s = s.replace(/S[’'ʻ‘]H/g, "СҲ").replace(/S[’'ʻ‘]h/g, "Сҳ").replace(/s[’'ʻ‘]h/g, "сҳ");
 
-    function getUserName() {
-      if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) {
-        const u = tg.initDataUnsafe.user;
-        return u.first_name || "Tolibi ilm";
+        // 3. sh, ch
+        s = s.replace(/SH/g, "Ш").replace(/Sh/g, "Ш").replace(/sh/g, "ш");
+        s = s.replace(/CH/g, "Ч").replace(/Ch/g, "Ч").replace(/ch/g, "ч");
+
+        // 4. ye, yo, yu, ya
+        s = s.replace(/YE/g, "Е").replace(/Ye/g, "Е").replace(/ye/g, "е");
+        s = s.replace(/YO/g, "Ё").replace(/Yo/g, "Ё").replace(/yo/g, "ё");
+        s = s.replace(/YU/g, "Ю").replace(/Yu/g, "Ю").replace(/yu/g, "ю");
+        s = s.replace(/YA/g, "Я").replace(/Ya/g, "Я").replace(/ya/g, "я");
+
+        // 5. So‘z boshi va unlidan keyingi e -> э, qolgan o‘rinlarda e -> е
+        s = s.replace(/(^|[^A-Za-zА-Яа-яЎўҚқҒғҲҳЁё’'ʻ‘])E/g, "$1Э");
+        s = s.replace(/(^|[^A-Za-zА-Яа-яЎўҚқҒғҲҳЁё’'ʻ‘])e/g, "$1э");
+        s = s.replace(/([AaEeIiOoUuАаЕеЁёИиОоУуЎўЭэЮюЯя])E/g, "$1Э");
+        s = s.replace(/([AaEeIiOoUuАаЕеЁёИиОоУуЎўЭэЮюЯя])e/g, "$1э");
+        s = s.replace(/E/g, "Е").replace(/e/g, "е");
+
+        // 6. Tutuq belgisi ’ -> ъ (Qur’on -> Қуръон, Sa’d -> Саъд, Ma’lumot -> Маълумот)
+        s = s.replace(/([A-Za-zА-Яа-яЎўҚқҒғҲҳЁё])[’'ʻ‘]/g, "$1ъ");
+
+        // 7. Yakka harflar
+        const charMap = {
+          A: "А", B: "Б", C: "С", D: "Д", F: "Ф", G: "Г", H: "Ҳ", I: "И", J: "Ж",
+          K: "К", L: "Л", M: "М", N: "Н", O: "О", P: "П", Q: "Қ", R: "Р", S: "С",
+          T: "Т", U: "У", V: "В", W: "В", X: "Х", Y: "Й", Z: "З",
+          a: "а", b: "б", c: "с", d: "д", f: "ф", g: "г", h: "ҳ", i: "и", j: "ж",
+          k: "к", l: "л", m: "м", n: "н", o: "о", p: "п", q: "қ", r: "р", s: "с",
+          t: "т", u: "у", v: "в", w: "в", x: "х", y: "й", z: "з"
+        };
+        return s.replace(/[A-Za-z]/g, function (ch) {
+          return charMap[ch] || ch;
+        });
       }
-      return "Tolibi ilm";
-    }
 
-    function getRankBadge(pts) {
-      if (pts >= 200) return "Peshqadamlar vorisi";
-      if (pts >= 120) return "Oltin qalam";
-      if (pts >= 50) return "Ilm chirog‘i";
-      return "Tolibi ilm";
-    }
-
-    function showToast(msg) {
-      const t = document.getElementById("toast");
-      t.textContent = msg;
-      t.classList.add("show");
-      setTimeout(() => t.classList.remove("show"), 2200);
-    }
-
-    // Theme handling
-    function applyTheme() {
-      document.body.classList.toggle("dark", state.theme === "dark");
-      document.getElementById("themeBtn").textContent = state.theme === "dark" ? "☀️ Kun" : "🌙 Tun";
-    }
-    applyTheme();
-
-    document.getElementById("themeBtn").addEventListener("click", () => {
-      state.theme = state.theme === "dark" ? "light" : "dark";
-      saveState();
-      applyTheme();
-    });
-
-    // Icons map
-    const ICONS = {
-      arch: "🕌",
-      lamp: "🪔",
-      compass: "🧭",
-      dome: "🏛️",
-      quill: "🪶",
-      book: "📖",
-      scales: "⚖️"
-    };
-
-    // View Router
-    let historyStack = [];
-    let currentView = { type: "home" };
-
-    function navigate(view, push = true) {
-      if (push && currentView) historyStack.push(currentView);
-      currentView = view;
-      render();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    document.getElementById("backBtn").addEventListener("click", () => {
-      if (historyStack.length > 0) {
-        currentView = historyStack.pop();
-        render();
-      } else {
-        navigate({ type: "home" }, false);
+      function normalizeSearch(str) {
+        return toCyrillic(String(str || ""))
+          .toLowerCase()
+          .replace(/[ъ’'‘ʻ`\-.,()«»":;•]/g, " ")
+          .replace(/\s+/g, " ")
+          .trim();
       }
-    });
 
-    document.querySelectorAll(".nav-item").forEach(btn => {
-      btn.addEventListener("click", () => {
-        historyStack = [];
-        const nav = btn.dataset.nav;
-        navigate({ type: nav }, false);
-      });
-    });
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
 
-    function updateChrome(title, sub, activeNav, showBack) {
-      document.getElementById("topTitle").textContent = title;
-      document.getElementById("topSub").textContent = sub;
-      document.getElementById("backBtn").classList.toggle("visible", !!showBack);
-      document.querySelectorAll(".nav-item").forEach(b => {
-        b.classList.toggle("active", b.dataset.nav === activeNav);
-      });
-    }
+      /* ==================== STATE & STORAGE ==================== */
+      const STORAGE_KEY = "peshqadamlar_bukhara_v3";
 
-    function render() {
-      const app = document.getElementById("app");
-      if (currentView.type === "home") renderHome(app);
-      else if (currentView.type === "category") renderCategory(app, currentView.categoryId);
-      else if (currentView.type === "subgroup") renderSubgroup(app, currentView.categoryId, currentView.subgroupId);
-      else if (currentView.type === "scholar") renderScholar(app, currentView.scholarId, currentView.tab || "bio");
-      else if (currentView.type === "tests") renderTestsHub(app);
-      else if (currentView.type === "quiz") renderQuiz(app, currentView.questions, currentView.title, currentView.idx || 0, currentView.score || 0);
-      else if (currentView.type === "rating") renderRating(app);
-      else if (currentView.type === "cabinet") renderCabinet(app);
-    }
+      function loadState() {
+        const defaults = {
+          theme: "light",
+          script: "lat",
+          points: 0,
+          streak: 1,
+          lastVisit: "",
+          readIds: [],
+          correctQ: [],
+          wrongQ: [],
+          reminders: { morning: true, evening: true }
+        };
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaults;
+          const parsed = JSON.parse(raw);
+          return Object.assign({}, defaults, parsed, {
+            reminders: Object.assign({}, defaults.reminders, parsed.reminders || {})
+          });
+        } catch (e) {
+          return defaults;
+        }
+      }
 
-    function renderHome(app) {
-      updateChrome("Peshqadamlar hayoti", "Ilm va ma’rifat yo‘lida", "home", false);
-      const totalScholars = APP_DATA.scholars.length;
-      const readCount = state.readIds.length;
-      const pct = Math.round((readCount / totalScholars) * 100);
-      const badge = getRankBadge(state.points);
-      const dailyScholar = APP_DATA.scholars[new Date().getDate() % APP_DATA.scholars.length];
+      let state = loadState();
 
-      let catsHtml = APP_DATA.categories.map(cat => {
-        const count = APP_DATA.scholars.filter(s => s.categoryId === cat.id).length;
-        const done = APP_DATA.scholars.filter(s => s.categoryId === cat.id && state.readIds.includes(s.id)).length;
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      // Daily streak calculation
+      (function updateStreak() {
+        const now = new Date();
+        const todayKey = now.getFullYear() + "-" + (now.getMonth() + 1) + "-" + now.getDate();
+        if (state.lastVisit !== todayKey) {
+          if (state.lastVisit) {
+            const prev = new Date(state.lastVisit.replace(/-/g, "/"));
+            const diffDays = Math.round((now - prev) / 86400000);
+            state.streak = diffDays === 1 ? (state.streak || 1) + 1 : 1;
+          } else {
+            state.streak = 1;
+          }
+          state.lastVisit = todayKey;
+          saveState();
+        }
+      })();
+
+      function tx(str) {
+        const text = state.script === "cyr" ? toCyrillic(str) : String(str || "");
+        return escapeHtml(text);
+      }
+
+      function txRaw(str) {
+        return state.script === "cyr" ? toCyrillic(str) : String(str || "");
+      }
+
+      /* ==================== SVG SHAMSA & ORNAMENTS ==================== */
+      function shamsaSvg(className) {
         return `
-          <div class="cat-card" onclick="navigate({type:'category', categoryId:'${cat.id}'})">
+          <svg class="${className || ""}" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <g stroke="currentColor" stroke-width="2">
+              <polygon points="50,4 61,24 83,17 76,39 96,50 76,61 83,83 61,76 50,96 39,76 17,83 24,61 4,50 24,39 17,17 39,24" fill="currentColor" fill-opacity="0.18"/>
+              <rect x="26" y="26" width="48" height="48" transform="rotate(45 50 50)" stroke-width="2.2"/>
+              <rect x="26" y="26" width="48" height="48" stroke-width="2.2"/>
+              <circle cx="50" cy="50" r="15" stroke-width="2.2"/>
+              <circle cx="50" cy="50" r="6" fill="currentColor"/>
+            </g>
+          </svg>
+        `;
+      }
+
+      const CAT_ICONS = {
+        shamsa: "✦",
+        lamp: "🪔",
+        compass: "🧭",
+        dome: "🏛️",
+        quill: "🪶",
+        book: "📖",
+        scales: "⚖️"
+      };
+
+      /* ==================== USER, RANK & TOAST ==================== */
+      function getUserName() {
+        if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.first_name) {
+          return tg.initDataUnsafe.user.first_name;
+        }
+        return "Tolibi ilm";
+      }
+
+      function getRankBadge(pts) {
+        if (pts >= 220) return "Peshqadamlar vorisi";
+        if (pts >= 120) return "Oltin qalam";
+        if (pts >= 50) return "Ilm chirog‘i";
+        return "Tolibi ilm";
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = txRaw(msg);
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.remove("show");
+        }, 2300);
+      }
+
+      /* ==================== THEME, SCRIPT & FULLSCREEN ==================== */
+      function applyTheme() {
+        const isDark = state.theme === "dark";
+        document.body.classList.toggle("dark", isDark);
+        document.getElementById("themeBtn").textContent = isDark ? "☀️" : "🌙";
+        if (tg) {
+          try {
+            if (tg.setHeaderColor) tg.setHeaderColor(isDark ? "#591519" : "#541216");
+            if (tg.setBackgroundColor) tg.setBackgroundColor(isDark ? "#15100C" : "#FAF3E3");
+          } catch (e) {}
+        }
+      }
+
+      function applyScriptUI() {
+        const btn = document.getElementById("scriptBtn");
+        btn.textContent = state.script === "cyr" ? "O‘zb" : "Ўзб";
+        document.documentElement.lang = state.script === "cyr" ? "uz-Cyrl" : "uz";
+        document.querySelectorAll(".nav-lbl").forEach(function (el) {
+          el.textContent = txRaw(el.getAttribute("data-label"));
+        });
+      }
+
+      let isFullscreen = false;
+
+      function syncFullscreenIcon() {
+        if (tg && typeof tg.isFullscreen === "boolean") {
+          isFullscreen = tg.isFullscreen;
+        } else {
+          isFullscreen = !!(document.fullscreenElement || document.webkitFullscreenElement);
+        }
+        document.getElementById("fsBtn").textContent = isFullscreen ? "🗗" : "⛶";
+      }
+
+      function toggleFullscreen() {
+        // 1. Telegram Bot API 8.0+ native fullscreen
+        if (tg && typeof tg.requestFullscreen === "function" && typeof tg.exitFullscreen === "function") {
+          try {
+            if (tg.isFullscreen) {
+              tg.exitFullscreen();
+            } else {
+              tg.requestFullscreen();
+            }
+            return;
+          } catch (e) {}
+        }
+        // 2. Fallback: Telegram expand + Browser Fullscreen API
+        if (tg && typeof tg.expand === "function") {
+          try { tg.expand(); } catch (e) {}
+        }
+        const docEl = document.documentElement;
+        if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+          if (docEl.requestFullscreen) {
+            docEl.requestFullscreen().catch(function () {
+              showToast("Ekran kengaytirildi");
+            });
+          } else if (docEl.webkitRequestFullscreen) {
+            docEl.webkitRequestFullscreen();
+          } else {
+            showToast("Ekran kengaytirildi");
+          }
+        } else {
+          if (document.exitFullscreen) {
+            document.exitFullscreen().catch(function () {});
+          } else if (document.webkitExitFullscreen) {
+            document.webkitExitFullscreen();
+          }
+        }
+      }
+
+      if (tg && typeof tg.onEvent === "function") {
+        tg.onEvent("fullscreenChanged", function () {
+          syncFullscreenIcon();
+        });
+        tg.onEvent("fullscreenFailed", function () {
+          if (tg.expand) {
+            try { tg.expand(); } catch (e) {}
+          }
+          syncFullscreenIcon();
+        });
+      }
+      document.addEventListener("fullscreenchange", syncFullscreenIcon);
+      document.addEventListener("webkitfullscreenchange", syncFullscreenIcon);
+
+      document.getElementById("themeBtn").addEventListener("click", function () {
+        state.theme = state.theme === "dark" ? "light" : "dark";
+        saveState();
+        applyTheme();
+        if (currentView.type === "cabinet") render();
+      });
+
+      document.getElementById("scriptBtn").addEventListener("click", function () {
+        state.script = state.script === "cyr" ? "lat" : "cyr";
+        saveState();
+        applyScriptUI();
+        render();
+        showToast(state.script === "cyr" ? "O‘zbek kirill alifbosi yoqildi" : "O‘zbek lotin alifbosi yoqildi");
+      });
+
+      document.getElementById("fsBtn").addEventListener("click", toggleFullscreen);
+
+      /* ==================== ROUTER ==================== */
+      let historyStack = [];
+      let currentView = { type: "home" };
+      let searchQuery = "";
+
+      function navigate(view, push) {
+        if (push !== false && currentView) {
+          historyStack.push(currentView);
+        }
+        currentView = view;
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      window.navigate = navigate;
+
+      function goBack() {
+        if (historyStack.length > 0) {
+          currentView = historyStack.pop();
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } else {
+          navigate({ type: "home" }, false);
+        }
+      }
+
+      document.getElementById("backBtn").addEventListener("click", goBack);
+
+      document.querySelectorAll(".nav-item").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          historyStack = [];
+          const nav = btn.getAttribute("data-nav");
+          navigate({ type: nav }, false);
+        });
+      });
+
+      function updateChrome(title, sub, activeNav, showBack) {
+        document.getElementById("topTitle").textContent = txRaw(title);
+        document.getElementById("topSub").textContent = txRaw(sub);
+        document.getElementById("backBtn").classList.toggle("visible", !!showBack);
+        document.querySelectorAll(".nav-item").forEach(function (b) {
+          b.classList.toggle("active", b.getAttribute("data-nav") === activeNav);
+        });
+      }
+
+      /* ==================== DATA HELPERS ==================== */
+      function getAllQuestions() {
+        const list = [];
+        APP_DATA.scholars.forEach(function (s) {
+          (s.quiz || []).forEach(function (q, idx) {
+            list.push({
+              qid: s.id + "_" + idx,
+              scholarId: s.id,
+              scholarName: s.name,
+              categoryId: s.categoryId,
+              subgroupId: s.subgroupId,
+              q: q.q,
+              options: q.options,
+              correct: q.correct,
+              explanation: q.explanation
+            });
+          });
+        });
+        return list;
+      }
+
+      function shuffle(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      function getDailyScholar() {
+        const now = new Date();
+        const dayIndex = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
+        return APP_DATA.scholars[dayIndex % APP_DATA.scholars.length];
+      }
+
+      function filterScholars(query) {
+        const q = normalizeSearch(query);
+        if (!q) return [];
+        const tokens = q.split(" ").filter(Boolean);
+        return APP_DATA.scholars.filter(function (s) {
+          const hay = normalizeSearch([
+            s.name,
+            s.kunyaLaqab,
+            s.shortRole,
+            s.hijri,
+            s.rankBadge,
+            s.bio ? s.bio.fullName : "",
+            s.bio ? s.bio.kunya : ""
+          ].join(" "));
+          return tokens.every(function (t) {
+            return hay.indexOf(t) !== -1;
+          });
+        });
+      }
+
+      /* ==================== RENDER: HOME ==================== */
+      function renderHome(app) {
+        updateChrome("Peshqadamlar hayoti", "Buxoro qo‘lyozmasi • Ilm va ma’rifat", "home", false);
+
+        const totalScholars = APP_DATA.scholars.length;
+        const readCount = state.readIds.length;
+        const pct = totalScholars ? Math.round((readCount / totalScholars) * 100) : 0;
+        const badge = getRankBadge(state.points);
+        const daily = getDailyScholar();
+
+        let catsHtml = APP_DATA.categories.map(function (cat) {
+          const items = APP_DATA.scholars.filter(function (s) { return s.categoryId === cat.id; });
+          const done = items.filter(function (s) { return state.readIds.indexOf(s.id) !== -1; }).length;
+          return `
+            <div class="cat-card" onclick="navigate({type:'category', categoryId:'${cat.id}'})">
+              <div>
+                <div class="cat-icon">${CAT_ICONS[cat.icon] || "📚"}</div>
+                <h3 class="cat-title">${tx(cat.title)}</h3>
+                <p class="cat-sub">${tx(cat.subtitle)}</p>
+              </div>
+              <div class="cat-footer">
+                <span class="cat-count">${done}/${items.length} ${tx("o‘qildi")}</span>
+                <span class="cat-btn">${tx("Ochish")} ›</span>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        catsHtml += `
+          <div class="cat-card quiz-card" onclick="startQuickQuiz()">
             <div>
-              <div class="cat-arch">${ICONS[cat.icon] || "📚"}</div>
-              <h3 class="cat-title">${cat.title}</h3>
-              <p class="cat-sub">${cat.subtitle}</p>
+              <div class="cat-icon">🏆</div>
+              <h3 class="cat-title">${tx("Tezkor test")}</h3>
+              <p class="cat-sub">${tx("Kunlik aralash sinov • +10 ball")}</p>
             </div>
             <div class="cat-footer">
-              <span class="cat-count">${done}/${count} o‘qildi</span>
-              <span class="cat-btn">Ochish ›</span>
+              <span class="cat-count" style="color:var(--gold-text)">5 ${tx("ta savol")}</span>
+              <span class="cat-btn">${tx("Boshlash")} ›</span>
             </div>
           </div>
         `;
-      }).join("");
 
-      catsHtml += `
-        <div class="cat-card quiz-card" onclick="startQuickQuiz()">
-          <div>
-            <div class="cat-arch">🏆</div>
-            <h3 class="cat-title">Tezkor test</h3>
-            <p class="cat-sub">Aralash sinov • +10 ball</p>
-          </div>
-          <div class="cat-footer">
-            <span class="cat-count" style="color:var(--gold-text)">5 ta savol</span>
-            <span class="cat-btn">Boshlash ›</span>
-          </div>
-        </div>
-      `;
-
-      app.innerHTML = `
-        <section class="hero-card">
-          <div class="hero-top">
-            <div>
-              <h1 class="hero-greeting">Assalomu alaykum, ${getUserName()}!</h1>
-              <p class="hero-slogan">Sahobalar va buyuk ulamolar hayoti</p>
-            </div>
-            <div class="star-badge">✦<br>${badge}</div>
-          </div>
-          <div class="hero-pills">
-            <span class="pill gold">⭐ ${state.points} ball</span>
-            <span class="pill">🔥 ${state.streak} kunlik seriya</span>
-            <span class="pill">📖 ${readCount}/${totalScholars}</span>
-          </div>
-          <div class="progress-wrap">
-            <div class="progress-meta">
-              <span>Umumiy mutolaa progressi</span>
-              <strong>${pct}%</strong>
-            </div>
-            <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
-          </div>
-        </section>
-
-        <section class="daily-banner" onclick="navigate({type:'scholar', scholarId:'${dailyScholar.id}', tab:'stories'})">
-          <div>
-            <p class="daily-title">✨ Bugungi qissa: ${dailyScholar.stories.storyTitle}</p>
-            <p class="daily-sub">${dailyScholar.name} • +5 ball</p>
-          </div>
-          <button class="daily-cta">O‘qish ›</button>
-        </section>
-
-        <div class="section-head">
-          <h2>Bo‘limni tanlang</h2>
-          <div class="ornament">❖</div>
-        </div>
-
-        <section class="cat-grid">${catsHtml}</section>
-      `;
-    }
-
-    function renderCategory(app, categoryId) {
-      const cat = APP_DATA.categories.find(c => c.id === categoryId);
-      updateChrome(cat.title, "Asosiy › " + cat.title, "home", true);
-
-      if (cat.hasSubgroups) {
-        const subHtml = cat.subgroups.map(sg => {
-          const list = APP_DATA.scholars.filter(s => s.subgroupId === sg.id);
-          const done = list.filter(s => state.readIds.includes(s.id)).length;
-          return `
-            <div class="item-card" onclick="navigate({type:'subgroup', categoryId:'${cat.id}', subgroupId:'${sg.id}'})">
+        app.innerHTML = `
+          <section class="hero-card">
+            ${shamsaSvg("hero-shamsa-bg")}
+            <div class="hero-top">
               <div>
-                <span class="item-badge">${sg.badge}</span>
-                <h3 class="item-title">${sg.title}</h3>
-                <p class="item-sub">${sg.subtitle} • ${done}/${list.length} o‘qildi</p>
+                <h1 class="hero-greeting">${tx("Assalomu alaykum")}, ${tx(getUserName())}!</h1>
+                <p class="hero-slogan">${tx("Sahobalar va buyuk ulamolar hayoti xazinasi")}</p>
               </div>
-              <span class="status-chip">Ochish ›</span>
+              <div class="shamsa-badge">
+                ${shamsaSvg("")}
+                <span>${tx(badge)}</span>
+              </div>
+            </div>
+            <div class="hero-pills">
+              <span class="pill gold">⭐ ${state.points} ${tx("ball")}</span>
+              <span class="pill">🔥 ${state.streak} ${tx("kunlik seriya")}</span>
+              <span class="pill">📖 ${readCount}/${totalScholars}</span>
+            </div>
+            <div class="progress-wrap">
+              <div class="progress-meta">
+                <span>${tx("Umumiy mutolaa progressi")}</span>
+                <strong>${pct}%</strong>
+              </div>
+              <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+            </div>
+          </section>
+
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input
+              type="text"
+              id="searchInput"
+              class="search-input"
+              value="${escapeHtml(searchQuery)}"
+              placeholder="${tx("Ism, kunya yoki laqab bo‘yicha qidirish...")}"
+              autocomplete="off"
+            />
+            <button type="button" id="searchClear" class="search-clear ${searchQuery ? "visible" : ""}" aria-label="${tx("Tozalash")}">✕</button>
+          </div>
+
+          <div id="searchResultsWrap"></div>
+
+          <div id="homeMainSections" style="${searchQuery ? "display:none" : ""}">
+            <section class="daily-banner" onclick="navigate({type:'scholar', scholarId:'${daily.id}', tab:'stories'})">
+              <div style="min-width:0">
+                <span class="daily-label">✨ ${tx("Bugungi qissa")}</span>
+                <p class="daily-title">${tx(daily.stories.storyTitle)}</p>
+                <p class="daily-sub">${tx(daily.name)} • +5 ${tx("ball")}</p>
+              </div>
+              <button type="button" class="daily-cta">${tx("O‘qish")} ›</button>
+            </section>
+
+            <div class="section-head">
+              <h2>${tx("Ilmiy bo‘limlar")}</h2>
+              <div class="ornament">✦</div>
+            </div>
+
+            <section class="cat-grid">${catsHtml}</section>
+          </div>
+        `;
+
+        const inputEl = document.getElementById("searchInput");
+        const clearEl = document.getElementById("searchClear");
+
+        function updateSearchResults() {
+          const wrap = document.getElementById("searchResultsWrap");
+          const mainSec = document.getElementById("homeMainSections");
+          clearEl.classList.toggle("visible", !!searchQuery.trim());
+          if (!searchQuery.trim()) {
+            wrap.innerHTML = "";
+            mainSec.style.display = "";
+            return;
+          }
+          mainSec.style.display = "none";
+          const matches = filterScholars(searchQuery);
+          if (matches.length === 0) {
+            wrap.innerHTML = `
+              <div class="empty-state">
+                <strong>${tx("Hech narsa topilmadi")}</strong><br />
+                ${tx("Boshqa ism, kunya yoki laqab bilan izlab ko‘ring.")}
+              </div>
+            `;
+            return;
+          }
+          const cards = matches.map(function (s) {
+            const isDone = state.readIds.indexOf(s.id) !== -1;
+            return `
+              <div class="item-card" onclick="navigate({type:'scholar', scholarId:'${s.id}', tab:'bio'})">
+                <div class="item-main">
+                  <span class="item-badge">${tx(s.hijri)} • ${tx(s.rankBadge)}</span>
+                  <h3 class="item-title">${tx(s.name)}</h3>
+                  <p class="item-sub">${tx(s.kunyaLaqab || s.shortRole)}</p>
+                </div>
+                <span class="status-chip ${isDone ? "done" : ""}">${isDone ? "✓ " + tx("O‘qildi") : tx("O‘qish") + " ›"}</span>
+              </div>
+            `;
+          }).join("");
+
+          wrap.innerHTML = `
+            <div class="section-head">
+              <h2>${tx("Qidiruv natijalari")}: ${matches.length} ${tx("ta")}</h2>
+              <div class="ornament">✦</div>
+            </div>
+            <div class="list-stack">${cards}</div>
+          `;
+        }
+
+        inputEl.addEventListener("input", function (e) {
+          searchQuery = e.target.value;
+          updateSearchResults();
+        });
+
+        clearEl.addEventListener("click", function () {
+          searchQuery = "";
+          inputEl.value = "";
+          updateSearchResults();
+          inputEl.focus();
+        });
+
+        if (searchQuery.trim()) {
+          updateSearchResults();
+        }
+      }
+
+      /* ==================== RENDER: CATEGORY & SUBGROUP ==================== */
+      function renderCategory(app, categoryId) {
+        const cat = APP_DATA.categories.find(function (c) { return c.id === categoryId; });
+        if (!cat) return navigate({ type: "home" }, false);
+        updateChrome(cat.title, "Asosiy › " + cat.title, "home", true);
+
+        if (cat.hasSubgroups) {
+          const totalSah = APP_DATA.scholars.filter(function (s) { return s.categoryId === cat.id; }).length;
+          const doneSah = APP_DATA.scholars.filter(function (s) {
+            return s.categoryId === cat.id && state.readIds.indexOf(s.id) !== -1;
+          }).length;
+
+          const subHtml = cat.subgroups.map(function (sg) {
+            const list = APP_DATA.scholars.filter(function (s) { return s.subgroupId === sg.id; });
+            const done = list.filter(function (s) { return state.readIds.indexOf(s.id) !== -1; }).length;
+            return `
+              <div class="item-card" onclick="navigate({type:'subgroup', categoryId:'${cat.id}', subgroupId:'${sg.id}'})">
+                <div class="item-main">
+                  <span class="item-badge">${tx(sg.badge)} • ${list.length} ${tx("nafar")}</span>
+                  <h3 class="item-title">${tx(sg.title)}</h3>
+                  <p class="item-sub">${tx(sg.subtitle)} • ${done}/${list.length} ${tx("o‘qildi")}</p>
+                </div>
+                <span class="status-chip">${tx("Ochish")} ›</span>
+              </div>
+            `;
+          }).join("");
+
+          app.innerHTML = `
+            <div class="hero-card" style="padding:16px">
+              ${shamsaSvg("hero-shamsa-bg")}
+              <div style="position:relative;z-index:2">
+                <span class="pill gold" style="margin-bottom:8px">✦ ${totalSah} ${tx("nafar ulug‘ sahoba")} • 6 ${tx("toifa")}</span>
+                <h2 style="margin:0 0 4px;font-size:19px">${tx(cat.title)}</h2>
+                <p style="margin:0 0 10px;font-size:12.5px;color:#F3DEC0">${tx(cat.description)}</p>
+                <div class="progress-meta">
+                  <span>${tx("Mutolaa holati")}</span>
+                  <strong>${doneSah}/${totalSah}</strong>
+                </div>
+                <div class="progress-bar"><div class="progress-fill" style="width:${Math.round((doneSah / totalSah) * 100)}%"></div></div>
+              </div>
+            </div>
+
+            <div class="section-head">
+              <h2>${tx("Sahobalar toifalari")}</h2>
+              <div class="ornament">✦</div>
+            </div>
+            <div class="list-stack">${subHtml}</div>
+          `;
+        } else {
+          const list = APP_DATA.scholars.filter(function (s) { return s.categoryId === categoryId; });
+          renderScholarList(app, cat.title, cat.description, list, cat.id, null);
+        }
+      }
+
+      function renderSubgroup(app, categoryId, subgroupId) {
+        const cat = APP_DATA.categories.find(function (c) { return c.id === categoryId; });
+        const sg = cat && cat.subgroups ? cat.subgroups.find(function (g) { return g.id === subgroupId; }) : null;
+        if (!cat || !sg) return navigate({ type: "home" }, false);
+        updateChrome(sg.title, cat.title + " › " + sg.badge, "home", true);
+        const list = APP_DATA.scholars.filter(function (s) { return s.subgroupId === subgroupId; });
+        renderScholarList(app, sg.title, sg.subtitle, list, categoryId, subgroupId);
+      }
+
+      function renderScholarList(app, title, desc, list, categoryId, subgroupId) {
+        const doneCount = list.filter(function (s) { return state.readIds.indexOf(s.id) !== -1; }).length;
+        const html = list.map(function (s, idx) {
+          const isDone = state.readIds.indexOf(s.id) !== -1;
+          return `
+            <div class="item-card" onclick="navigate({type:'scholar', scholarId:'${s.id}', tab:'bio'})">
+              <div class="item-main">
+                <span class="item-badge">${idx + 1}. ${tx(s.hijri)}</span>
+                <h3 class="item-title">${tx(s.name)}</h3>
+                <p class="item-sub">${tx(s.kunyaLaqab || s.shortRole)}</p>
+              </div>
+              <span class="status-chip ${isDone ? "done" : ""}">${isDone ? "✓ " + tx("O‘qildi") : tx("O‘qish") + " ›"}</span>
+            </div>
+          `;
+        }).join("");
+
+        const quizBtnHtml = subgroupId
+          ? `<button class="btn-primary" style="margin-top:12px" onclick="startSubgroupQuiz('${subgroupId}')">📝 ${tx("Ushbu toifa bo‘yicha test yechish")} ›</button>`
+          : `<button class="btn-primary" style="margin-top:12px" onclick="startCategoryQuiz('${categoryId}')">📝 ${tx("Ushbu bo‘lim bo‘yicha test yechish")} ›</button>`;
+
+        app.innerHTML = `
+          <div class="hero-card" style="padding:16px">
+            ${shamsaSvg("hero-shamsa-bg")}
+            <div style="position:relative;z-index:2">
+              <span class="pill gold" style="margin-bottom:7px">📖 ${doneCount}/${list.length} ${tx("o‘qildi")}</span>
+              <h2 style="margin:0 0 4px;font-size:18px">${tx(title)}</h2>
+              <p style="margin:0;font-size:12.5px;color:#F3DEC0">${tx(desc)}</p>
+            </div>
+          </div>
+          <div class="list-stack">${html}</div>
+          ${quizBtnHtml}
+        `;
+      }
+
+      /* ==================== RENDER: SCHOLAR DETAIL (2 TABS + PREV/NEXT) ==================== */
+      function renderScholar(app, scholarId, activeTab) {
+        const s = APP_DATA.scholars.find(function (x) { return x.id === scholarId; });
+        if (!s) return navigate({ type: "home" }, false);
+
+        const cat = APP_DATA.categories.find(function (c) { return c.id === s.categoryId; });
+        let breadcrumb = cat ? cat.title : "";
+        if (s.subgroupId && cat && cat.subgroups) {
+          const sg = cat.subgroups.find(function (g) { return g.id === s.subgroupId; });
+          if (sg) breadcrumb += " › " + sg.badge;
+        }
+        updateChrome(s.name, breadcrumb, "home", true);
+
+        const siblings = APP_DATA.scholars.filter(function (x) {
+          return s.subgroupId ? x.subgroupId === s.subgroupId : x.categoryId === s.categoryId;
+        });
+        const curIdx = siblings.findIndex(function (x) { return x.id === s.id; });
+        const prevScholar = curIdx > 0 ? siblings[curIdx - 1] : null;
+        const nextScholar = curIdx >= 0 && curIdx < siblings.length - 1 ? siblings[curIdx + 1] : null;
+
+        const isDone = state.readIds.indexOf(s.id) !== -1;
+        const tab = activeTab === "stories" ? "stories" : "bio";
+
+        let tabContentHtml = "";
+        if (tab === "bio") {
+          tabContentHtml = `
+            <div class="content-card">
+              <h3>📖 ${tx("Ismi, nasabi va hayot yo‘li")}</h3>
+              <p class="info-row"><strong>${tx("To‘liq ismi")}:</strong> ${tx(s.bio.fullName)}</p>
+              <p class="info-row"><strong>${tx("Kunya va laqablari")}:</strong> ${tx(s.bio.kunya || s.kunyaLaqab)}</p>
+              <p class="info-row"><strong>${tx("Nasabi")}:</strong> ${tx(s.bio.lineage)}</p>
+              <p class="info-row"><strong>${tx("Oilasi")}:</strong> ${tx(s.bio.family)}</p>
+              <p class="info-row">${tx(s.bio.summary)}</p>
+              <div class="fact-box">
+                <strong>📌 ${tx("Muhim fakt")}:</strong> ${tx(s.bio.keyFact)}
+              </div>
+            </div>
+          `;
+        } else {
+          tabContentHtml = `
+            <div class="content-card">
+              <h3>✨ ${tx(s.stories.storyTitle)}</h3>
+              <p class="info-row">${tx(s.stories.storyText)}</p>
+              <div class="quote-box">
+                <strong style="font-family:var(--sans);font-size:12px;color:var(--primary)">${tx(s.stories.quoteLabel)}:</strong><br />
+                ${tx(s.stories.quoteText)}
+                ${s.stories.source ? `<div><span class="quote-source">📚 ${tx("Manba")}: ${tx(s.stories.source)}</span></div>` : ""}
+              </div>
+              <div class="lesson-box">
+                <strong>💡 ${tx("Yoshlar uchun ibratli xulosa")}:</strong><br />
+                ${tx(s.stories.lesson)}
+              </div>
+            </div>
+          `;
+        }
+
+        app.innerHTML = `
+          <div class="hero-card" style="padding:16px">
+            ${shamsaSvg("hero-shamsa-bg")}
+            <div style="position:relative;z-index:2">
+              <span class="pill gold" style="margin-bottom:8px">✦ ${tx(s.rankBadge)}</span>
+              <h2 style="margin:0 0 4px;font-size:19.5px;line-height:1.25">${tx(s.name)}</h2>
+              <p style="margin:0 0 9px;font-size:12.5px;color:#F5DFB6">${tx(s.kunyaLaqab || s.shortRole)}</p>
+              <div class="hero-pills" style="margin-bottom:0">
+                <span class="pill">🗓 ${tx(s.hijri)}</span>
+                <span class="pill">⏳ ${tx("Umri")}: ${tx(s.lifespan)}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="tabs">
+            <button type="button" class="tab-btn ${tab === "bio" ? "active" : ""}" onclick="switchTab('${s.id}','bio')">📖 ${tx("Qisqacha ma’lumot")}</button>
+            <button type="button" class="tab-btn ${tab === "stories" ? "active" : ""}" onclick="switchTab('${s.id}','stories')">✨ ${tx("Ajib voqealar")}</button>
+          </div>
+
+          ${tabContentHtml}
+
+          <div class="action-stack">
+            <button type="button" class="btn-secondary ${isDone ? "done" : ""}" onclick="markRead('${s.id}')">
+              ${isDone ? "✓ " + tx("O‘qib bo‘lingan (+5 ball olingan)") : "✓ " + tx("O‘qib bo‘ldim (+5 ball)")}
+            </button>
+            <button type="button" class="btn-primary" onclick="startScholarQuiz('${s.id}')">
+              📝 ${tx("Mavzu bo‘yicha test yechish")} (+${(s.quiz ? s.quiz.length : 1) * 10} ${tx("ball")}) ›
+            </button>
+          </div>
+
+          <div class="prev-next-row">
+            <button
+              type="button"
+              class="nav-step-btn"
+              ${prevScholar ? `onclick="openSiblingScholar('${prevScholar.id}')"` : "disabled"}
+            >
+              ‹ ${prevScholar ? tx("Oldingi") + ": " + tx(prevScholar.name.replace(/\s*\(.*?\)/g, "")) : tx("Oldingi yo‘q")}
+            </button>
+            <button
+              type="button"
+              class="nav-step-btn"
+              ${nextScholar ? `onclick="openSiblingScholar('${nextScholar.id}')"` : "disabled"}
+            >
+              ${nextScholar ? tx("Keyingi") + ": " + tx(nextScholar.name.replace(/\s*\(.*?\)/g, "")) : tx("Keyingi yo‘q")} ›
+            </button>
+          </div>
+        `;
+      }
+
+      window.switchTab = function (scholarId, tab) {
+        currentView = { type: "scholar", scholarId: scholarId, tab: tab };
+        render();
+      };
+
+      window.openSiblingScholar = function (scholarId) {
+        currentView = { type: "scholar", scholarId: scholarId, tab: "bio" };
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      };
+
+      window.markRead = function (scholarId) {
+        if (state.readIds.indexOf(scholarId) === -1) {
+          state.readIds.push(scholarId);
+          state.points += 5;
+          saveState();
+          showToast("🎉 Barakalla! +5 ball qo‘shildi");
+          render();
+        } else {
+          showToast("Bu mavzu allaqachon o‘qilgan ✓");
+        }
+      };
+
+      /* ==================== QUIZZES & TESTS HUB ==================== */
+      window.startScholarQuiz = function (scholarId) {
+        const s = APP_DATA.scholars.find(function (x) { return x.id === scholarId; });
+        if (!s || !s.quiz || !s.quiz.length) return;
+        const qs = s.quiz.map(function (q, i) {
+          return Object.assign({}, q, { qid: s.id + "_" + i, scholarName: s.name });
+        });
+        navigate({ type: "quiz", questions: qs, title: s.name + " — Test", idx: 0, score: 0, earned: 0 });
+      };
+
+      window.startQuickQuiz = function () {
+        const qs = shuffle(getAllQuestions()).slice(0, 5);
+        navigate({ type: "quiz", questions: qs, title: "Tezkor aralash test", idx: 0, score: 0, earned: 0 });
+      };
+
+      window.startSahobalarBigQuiz = function () {
+        const qs = shuffle(getAllQuestions().filter(function (q) { return q.categoryId === "sahobalar"; })).slice(0, 10);
+        navigate({ type: "quiz", questions: qs, title: "Sahobalar katta sinovi", idx: 0, score: 0, earned: 0 });
+      };
+
+      window.startMazhabQuiz = function () {
+        const qs = shuffle(getAllQuestions().filter(function (q) { return q.categoryId === "mujtahid_imomlar"; }));
+        navigate({ type: "quiz", questions: qs, title: "4 mazhab imomlari sinovi", idx: 0, score: 0, earned: 0 });
+      };
+
+      window.startSubgroupQuiz = function (subgroupId) {
+        const sahCat = APP_DATA.categories.find(function (c) { return c.id === "sahobalar"; });
+        const sg = sahCat.subgroups.find(function (g) { return g.id === subgroupId; });
+        const qs = shuffle(getAllQuestions().filter(function (q) { return q.subgroupId === subgroupId; }));
+        navigate({ type: "quiz", questions: qs, title: sg ? sg.badge + " sinovi" : "Toifa sinovi", idx: 0, score: 0, earned: 0 });
+      };
+
+      window.startCategoryQuiz = function (categoryId) {
+        const cat = APP_DATA.categories.find(function (c) { return c.id === categoryId; });
+        const qs = shuffle(getAllQuestions().filter(function (q) { return q.categoryId === categoryId; }));
+        navigate({ type: "quiz", questions: qs, title: cat ? cat.title + " sinovi" : "Bo‘lim sinovi", idx: 0, score: 0, earned: 0 });
+      };
+
+      window.startMistakesQuiz = function () {
+        const qs = getAllQuestions().filter(function (q) { return state.wrongQ.indexOf(q.qid) !== -1; });
+        if (qs.length === 0) {
+          showToast("Ajoyib! Sizda xato qilingan savollar yo‘q ✓");
+          return;
+        }
+        navigate({ type: "quiz", questions: qs, title: "Xatolar ustida ishlash", idx: 0, score: 0, earned: 0 });
+      };
+
+      function renderTestsHub(app) {
+        updateChrome("Sinovlar", "Bilimni mustahkamlash va takrorlash", "tests", false);
+        const allQ = getAllQuestions();
+        const wrongCount = state.wrongQ.length;
+        const sahCat = APP_DATA.categories.find(function (c) { return c.id === "sahobalar"; });
+
+        const subgroupCards = sahCat.subgroups.map(function (sg) {
+          const qCount = allQ.filter(function (q) { return q.subgroupId === sg.id; }).length;
+          return `
+            <div class="item-card" onclick="startSubgroupQuiz('${sg.id}')">
+              <div class="item-main">
+                <span class="item-badge">${tx("Sahobalar toifasi")} • ${qCount} ${tx("savol")}</span>
+                <h3 class="item-title">${tx(sg.title)}</h3>
+                <p class="item-sub">${tx(sg.subtitle)}</p>
+              </div>
+              <span class="status-chip">${tx("Yechish")} ›</span>
             </div>
           `;
         }).join("");
 
         app.innerHTML = `
           <div class="hero-card" style="padding:16px">
-            <h2 style="margin:0 0 4px;font-size:18px">${cat.title}</h2>
-            <p style="margin:0;font-size:12.5px;opacity:0.9">${cat.description}</p>
-          </div>
-          <div class="section-head"><h2>Darajalar va Toifalar</h2><div class="ornament">❖</div></div>
-          <div class="list-stack">${subHtml}</div>
-        `;
-      } else {
-        const list = APP_DATA.scholars.filter(s => s.categoryId === categoryId);
-        renderScholarList(app, cat.title, cat.description, list);
-      }
-    }
-
-    function renderSubgroup(app, categoryId, subgroupId) {
-      const cat = APP_DATA.categories.find(c => c.id === categoryId);
-      const sg = cat.subgroups.find(g => g.id === subgroupId);
-      updateChrome(sg.title, cat.title + " › " + sg.badge, "home", true);
-      const list = APP_DATA.scholars.filter(s => s.subgroupId === subgroupId);
-      renderScholarList(app, sg.title, sg.subtitle, list);
-    }
-
-    function renderScholarList(app, title, desc, list) {
-      const html = list.map((s, idx) => {
-        const isDone = state.readIds.includes(s.id);
-        return `
-          <div class="item-card" onclick="navigate({type:'scholar', scholarId:'${s.id}', tab:'bio'})">
-            <div>
-              <span class="item-badge">${idx + 1}. ${s.hijri}</span>
-              <h3 class="item-title">${s.name}</h3>
-              <p class="item-sub">${s.shortRole}</p>
+            ${shamsaSvg("hero-shamsa-bg")}
+            <div style="position:relative;z-index:2">
+              <span class="pill gold" style="margin-bottom:8px">🎯 ${allQ.length} ${tx("ta sahih test savoli")}</span>
+              <h2 style="margin:0 0 4px;font-size:19px">${tx("Bilim sinovlari")}</h2>
+              <p style="margin:0;font-size:12.5px;color:#F3DEC0">${tx("Har bir yangi to‘g‘ri javob uchun +10 ball beriladi")}</p>
             </div>
-            <span class="status-chip ${isDone ? 'done' : ''}">${isDone ? '✓ O‘qildi' : 'O‘qish ›'}</span>
           </div>
-        `;
-      }).join("");
 
-      app.innerHTML = `
-        <div class="hero-card" style="padding:16px">
-          <h2 style="margin:0 0 4px;font-size:18px">${title}</h2>
-          <p style="margin:0;font-size:12.5px;opacity:0.9">${desc}</p>
-        </div>
-        <div class="list-stack">${html}</div>
-      `;
-    }
-
-    function renderScholar(app, scholarId, activeTab) {
-      const s = APP_DATA.scholars.find(x => x.id === scholarId);
-      const cat = APP_DATA.categories.find(c => c.id === s.categoryId);
-      updateChrome(s.name, cat.title + " › " + s.rankBadge, "home", true);
-
-      const isDone = state.readIds.includes(s.id);
-      let bodyHtml = "";
-
-      if (activeTab === "bio") {
-        bodyHtml = `
-          <div class="content-card">
-            <h3>📖 Ismi, nasabi va hayot yo‘li</h3>
-            <p class="info-row"><strong>To‘liq ismi:</strong> ${s.bio.fullName}</p>
-            <p class="info-row"><strong>Nasabi:</strong> ${s.bio.lineage}</p>
-            <p class="info-row"><strong>Oilasi:</strong> ${s.bio.family}</p>
-            <p class="info-row">${s.bio.summary}</p>
-            <div class="fact-box"><strong>📌 Muhim fakt:</strong> ${s.bio.keyFact}</div>
-          </div>
-        `;
-      } else {
-        bodyHtml = `
-          <div class="content-card">
-            <h3>✨ ${s.stories.storyTitle}</h3>
-            <p class="info-row">${s.stories.storyText}</p>
-            <div class="quote-box">
-              <strong>${s.stories.quoteLabel}:</strong><br>${s.stories.quoteText}
+          <div class="list-stack" style="margin-bottom:16px">
+            <div class="item-card" onclick="startQuickQuiz()">
+              <div class="item-main">
+                <span class="item-badge">5 ${tx("savol")} • ${tx("Kunlik")}</span>
+                <h3 class="item-title">⚡ ${tx("Tezkor aralash test")}</h3>
+                <p class="item-sub">${tx("Barcha bo‘limlardan 5 ta tasodifiy savol")}</p>
+              </div>
+              <span class="status-chip">${tx("Boshlash")} ›</span>
             </div>
-            <div class="fact-box"><strong>💡 Yoshlar uchun ibratli xulosa:</strong> ${s.stories.lesson}</div>
+
+            <div class="item-card" onclick="startSahobalarBigQuiz()">
+              <div class="item-main">
+                <span class="item-badge">10 ${tx("savol")} • ${tx("Katta sinov")}</span>
+                <h3 class="item-title">✦ ${tx("Sahobalar katta sinovi")}</h3>
+                <p class="item-sub">${tx("37 ulug‘ sahoba hayotidan 10 ta aralash savol")}</p>
+              </div>
+              <span class="status-chip">${tx("Boshlash")} ›</span>
+            </div>
+
+            <div class="item-card" onclick="startMazhabQuiz()">
+              <div class="item-main">
+                <span class="item-badge">${tx("Maxsus sinov")}</span>
+                <h3 class="item-title">🏛️ ${tx("4 mazhab imomlari sinovi")}</h3>
+                <p class="item-sub">${tx("Imom Abu Hanifa, Molik, Shofe’iy va Ahmad (r.h.)")}</p>
+              </div>
+              <span class="status-chip">${tx("Boshlash")} ›</span>
+            </div>
+
+            <div class="item-card" onclick="startMistakesQuiz()">
+              <div class="item-main">
+                <span class="item-badge">${tx("Aqlli takrorlash")}</span>
+                <h3 class="item-title">🔄 ${tx("Xatolar ustida ishlash")}</h3>
+                <p class="item-sub">${tx("Avval xato javob berilgan savollar")}: ${wrongCount} ${tx("ta")}</p>
+              </div>
+              <span class="status-chip ${wrongCount === 0 ? "done" : ""}">${wrongCount === 0 ? tx("Toza") + " ✓" : tx("Yechish") + " ›"}</span>
+            </div>
           </div>
+
+          <div class="section-head">
+            <h2>${tx("Toifa bo‘yicha sinovlar")}</h2>
+            <div class="ornament">✦</div>
+          </div>
+          <div class="list-stack">${subgroupCards}</div>
         `;
       }
 
-      app.innerHTML = `
-        <div class="hero-card" style="padding:16px">
-          <span class="pill gold" style="margin-bottom:8px">✦ ${s.rankBadge}</span>
-          <h2 style="margin:0 0 3px;font-size:19px">${s.name}</h2>
-          <p style="margin:0 0 8px;font-size:12.5px;opacity:0.9">${s.shortRole} • ${s.hijri} • ${s.lifespan}</p>
-        </div>
+      function renderQuiz(app, view) {
+        const questions = view.questions || [];
+        const idx = view.idx || 0;
+        const score = view.score || 0;
+        const earned = view.earned || 0;
 
-        <div class="tabs">
-          <button class="tab-btn ${activeTab === 'bio' ? 'active' : ''}" onclick="switchTab('${s.id}','bio')">📖 Qisqacha ma’lumot</button>
-          <button class="tab-btn ${activeTab === 'stories' ? 'active' : ''}" onclick="switchTab('${s.id}','stories')">✨ Ajib voqealar</button>
-        </div>
+        updateChrome(
+          view.title,
+          txRaw("Savol") + " " + Math.min(idx + 1, questions.length) + " / " + questions.length,
+          "tests",
+          true
+        );
 
-        ${bodyHtml}
-
-        <div class="action-row">
-          <button class="btn-secondary ${isDone ? 'done' : ''}" onclick="markRead('${s.id}')">
-            ${isDone ? '✓ O‘qib bo‘lingan (+5 ball olingan)' : '✓ O‘qib bo‘ldim (+5 ball)'}
-          </button>
-          <button class="btn-primary" onclick="startScholarQuiz('${s.id}')">
-            📝 Mavzu bo‘yicha test yechish (+${s.quiz.length * 10} ball) ›
-          </button>
-        </div>
-      `;
-    }
-
-    window.switchTab = function(scholarId, tab) {
-      currentView = { type: "scholar", scholarId, tab };
-      render();
-    };
-
-    window.markRead = function(scholarId) {
-      if (!state.readIds.includes(scholarId)) {
-        state.readIds.push(scholarId);
-        state.points += 5;
-        saveState();
-        showToast("🎉 Barakalla! +5 ball qo‘shildi");
-        render();
-      } else {
-        showToast("Bu mavzu allaqachon o‘qilgan ✓");
-      }
-    };
-
-    function getAllQuestions() {
-      const all = [];
-      APP_DATA.scholars.forEach(s => {
-        s.quiz.forEach((q, i) => {
-          all.push({ ...q, qid: s.id + "_" + i, scholarName: s.name });
-        });
-      });
-      return all;
-    }
-
-    window.startScholarQuiz = function(scholarId) {
-      const s = APP_DATA.scholars.find(x => x.id === scholarId);
-      const qs = s.quiz.map((q, i) => ({ ...q, qid: s.id + "_" + i, scholarName: s.name }));
-      navigate({ type: "quiz", questions: qs, title: s.name + " — Test", idx: 0, score: 0 });
-    };
-
-    window.startQuickQuiz = function() {
-      const all = getAllQuestions().sort(() => Math.random() - 0.5).slice(0, 5);
-      navigate({ type: "quiz", questions: all, title: "Tezkor aralash test", idx: 0, score: 0 });
-    };
-
-    window.startMistakesQuiz = function() {
-      const all = getAllQuestions().filter(q => state.wrongQ.includes(q.qid));
-      if (all.length === 0) {
-        showToast("Ajoyib! Sizda xato qilingan savollar yo‘q ✓");
-        return;
-      }
-      navigate({ type: "quiz", questions: all, title: "Xatolar ustida ishlash", idx: 0, score: 0 });
-    };
-
-    function renderTestsHub(app) {
-      updateChrome("Sinovlar va Mashg‘ulotlar", "Bilimingizni mustahkamlang", "tests", false);
-      const allCount = getAllQuestions().length;
-      const wrongCount = state.wrongQ.length;
-
-      app.innerHTML = `
-        <div class="hero-card" style="padding:16px">
-          <h2 style="margin:0 0 4px;font-size:18px">🎯 Bilim sinovlari</h2>
-          <p style="margin:0;font-size:12.5px;opacity:0.9">Jami bazada ${allCount} ta ishonchli test savoli mavjud</p>
-        </div>
-
-        <div class="list-stack">
-          <div class="item-card" onclick="startQuickQuiz()">
-            <div>
-              <span class="item-badge">Kunlik sinov</span>
-              <h3 class="item-title">⚡ Tezkor aralash test</h3>
-              <p class="item-sub">Barcha bo‘limlardan 5 ta tasodifiy savol • har to‘g‘ri javob +10 ball</p>
+        if (idx >= questions.length) {
+          const pct = questions.length ? Math.round((score / questions.length) * 100) : 0;
+          app.innerHTML = `
+            <div class="content-card" style="text-align:center;padding:26px 16px">
+              <div style="font-size:48px;margin-bottom:8px">🏆</div>
+              <h2 style="margin:0 0 6px;color:var(--primary)">${tx("Sinov yakunlandi!")}</h2>
+              <p style="color:var(--text-muted);margin:0 0 14px;font-size:14px">
+                ${tx("Siz")} <strong>${questions.length}</strong> ${tx("ta savoldan")} <strong>${score}</strong> ${tx("tasiga to‘g‘ri javob berdingiz")} (${pct}%).
+              </p>
+              <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:18px">
+                <span class="item-badge" style="font-size:13px;padding:5px 12px">⭐ +${earned} ${tx("yangi ball")}</span>
+                <span class="item-badge" style="font-size:13px;padding:5px 12px">✦ ${tx("Jami")}: ${state.points} ${tx("ball")}</span>
+              </div>
+              <div class="action-stack">
+                ${state.wrongQ.length > 0 ? `<button type="button" class="btn-secondary" onclick="startMistakesQuiz()">🔄 ${tx("Xatolar ustida ishlash")} (${state.wrongQ.length})</button>` : ""}
+                <button type="button" class="btn-primary" onclick="navigate({type:'tests'}, false)">${tx("Sinovlar bo‘limiga qaytish")}</button>
+              </div>
             </div>
-            <span class="status-chip">Boshlash ›</span>
-          </div>
-
-          <div class="item-card" onclick="startMistakesQuiz()">
-            <div>
-              <span class="item-badge">Aqlli takrorlash</span>
-              <h3 class="item-title">🔄 Xatolar ustida ishlash</h3>
-              <p class="item-sub">Avval xato qilgan savollaringiz: ${wrongCount} ta</p>
-            </div>
-            <span class="status-chip ${wrongCount === 0 ? 'done' : ''}">${wrongCount === 0 ? 'Toza ✓' : 'Yechish ›'}</span>
-          </div>
-
-          <div class="item-card" onclick="navigate({type:'category', categoryId:'mujtahid_imomlar'})">
-            <div>
-              <span class="item-badge">Maxsus bo‘lim</span>
-              <h3 class="item-title">🏛️ 4 mazhab imomlari sinovi</h3>
-              <p class="item-sub">Imom Abu Hanifa, Molik, Shofe’iy va Ahmad (r.h.) hayotlari</p>
-            </div>
-            <span class="status-chip">Ochish ›</span>
-          </div>
-        </div>
-      `;
-    }
-
-    function renderQuiz(app, questions, title, idx, score) {
-      updateChrome(title, `Savol ${Math.min(idx + 1, questions.length)} / ${questions.length}`, "tests", true);
-
-      if (idx >= questions.length) {
-        app.innerHTML = `
-          <div class="content-card" style="text-align:center;padding:26px 16px">
-            <div style="font-size:48px;margin-bottom:8px">🏆</div>
-            <h2 style="margin:0 0 6px">Sinov yakunlandi!</h2>
-            <p style="color:var(--text-muted);margin:0 0 14px">
-              Siz <strong>${questions.length}</strong> ta savoldan <strong>${score}</strong> tasiga to‘g‘ri javob berdingiz.
-            </p>
-            <div class="pill gold" style="margin-bottom:18px;font-size:14px">⭐ Jami ballingiz: ${state.points} ball</div>
-            <button class="btn-primary" onclick="navigate({type:'home'}, false)">Asosiy sahifaga qaytish</button>
-          </div>
-        `;
-        return;
-      }
-
-      const item = questions[idx];
-      const optsHtml = item.options.map((opt, i) => `
-        <button class="quiz-option" id="opt_${i}" onclick="answerQuiz(${i})">${String.fromCharCode(65 + i)}) ${opt}</button>
-      `).join("");
-
-      app.innerHTML = `
-        <div class="content-card">
-          <span class="item-badge">${item.scholarName}</span>
-          <h3 style="margin-top:6px;line-height:1.45">${idx + 1}. ${item.q}</h3>
-          <div id="optsWrap" style="margin-top:12px">${optsHtml}</div>
-          <div id="expBox" style="display:none;margin-top:10px"></div>
-        </div>
-      `;
-
-      window.answerQuiz = function(choice) {
-        const btns = document.querySelectorAll(".quiz-option");
-        btns.forEach(b => b.disabled = true);
-
-        const isCorrect = choice === item.correct;
-        document.getElementById("opt_" + item.correct).classList.add("correct");
-        if (!isCorrect) {
-          document.getElementById("opt_" + choice).classList.add("wrong");
-          if (!state.wrongQ.includes(item.qid)) state.wrongQ.push(item.qid);
-        } else {
-          state.wrongQ = state.wrongQ.filter(id => id !== item.qid);
-          if (!state.correctQ.includes(item.qid)) {
-            state.correctQ.push(item.qid);
-            state.points += 10;
-            showToast("✅ To‘g‘ri! +10 ball");
-          } else {
-            showToast("✅ To‘g‘ri javob!");
-          }
+          `;
+          return;
         }
-        saveState();
 
-        const exp = document.getElementById("expBox");
-        exp.style.display = "block";
-        exp.innerHTML = `
-          <div class="fact-box">
-            <strong>${isCorrect ? '✅ Barakalla!' : 'ℹ️ To‘g‘ri javob izohi:'}</strong> ${item.explanation}
+        const item = questions[idx];
+        const letters = state.script === "cyr" ? ["А", "Б", "В", "Г"] : ["A", "B", "C", "D"];
+        const optsHtml = item.options.map(function (opt, i) {
+          return `<button type="button" class="quiz-option" id="opt_${i}" onclick="answerQuiz(${i})">${letters[i] || (i + 1)}) ${tx(opt)}</button>`;
+        }).join("");
+
+        app.innerHTML = `
+          <div class="content-card">
+            <span class="item-badge">${tx(item.scholarName)}</span>
+            <h3 style="margin-top:7px">${idx + 1}. ${tx(item.q)}</h3>
+            <div style="margin-top:12px">${optsHtml}</div>
+            <div id="expBox" style="display:none;margin-top:10px"></div>
           </div>
-          <button class="btn-secondary" style="margin-top:12px" onclick="nextQ(${isCorrect ? 1 : 0})">
-            ${idx + 1 < questions.length ? 'Keyingi savol ›' : 'Natijani ko‘rish 🏆'}
-          </button>
         `;
-      };
 
-      window.nextQ = function(add) {
-        currentView = { type: "quiz", questions, title, idx: idx + 1, score: score + add };
-        render();
-      };
-    }
+        window.answerQuiz = function (choice) {
+          document.querySelectorAll(".quiz-option").forEach(function (b) {
+            b.disabled = true;
+          });
 
-    function renderRating(app) {
-      updateChrome("Umumiy reyting", "Eng faol tolibi ilmlar", "rating", false);
-      const myEntry = {
-        name: getUserName() + " (Siz)",
-        points: state.points,
-        badge: getRankBadge(state.points),
-        read: state.readIds.length,
-        isMe: true
-      };
-      const board = [...APP_DATA.leaderboardSamples, myEntry].sort((a, b) => b.points - a.points);
-      const myRank = board.findIndex(x => x.isMe) + 1;
+          const isCorrect = choice === item.correct;
+          let addedPts = 0;
 
-      const rowsHtml = board.map((u, i) => `
-        <div class="rank-row ${u.isMe ? 'me' : ''}">
-          <div style="display:flex;align-items:center">
-            <span class="rank-num">${i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : i + 1}</span>
-            <div>
-              <div style="font-weight:800;font-size:14px">${u.name}</div>
-              <div style="font-size:11.5px;color:var(--text-muted)">${u.badge} • ${u.read} ta olim o‘qilgan</div>
+          const correctBtn = document.getElementById("opt_" + item.correct);
+          if (correctBtn) correctBtn.classList.add("correct");
+
+          if (!isCorrect) {
+            const chosenBtn = document.getElementById("opt_" + choice);
+            if (chosenBtn) chosenBtn.classList.add("wrong");
+            if (state.wrongQ.indexOf(item.qid) === -1) {
+              state.wrongQ.push(item.qid);
+            }
+          } else {
+            state.wrongQ = state.wrongQ.filter(function (id) { return id !== item.qid; });
+            if (state.correctQ.indexOf(item.qid) === -1) {
+              state.correctQ.push(item.qid);
+              state.points += 10;
+              addedPts = 10;
+              showToast("✅ To‘g‘ri! +10 ball");
+            } else {
+              showToast("✅ To‘g‘ri javob!");
+            }
+          }
+          saveState();
+
+          const exp = document.getElementById("expBox");
+          exp.style.display = "block";
+          exp.innerHTML = `
+            <div class="fact-box">
+              <strong>${isCorrect ? "✅ " + tx("Barakalla!") : "ℹ️ " + tx("Izoh:")}</strong> ${tx(item.explanation)}
             </div>
-          </div>
-          <strong style="color:var(--turquoise);font-size:14px">${u.points} ball</strong>
-        </div>
-      `).join("");
+            <button type="button" class="btn-primary" style="margin-top:12px" onclick="nextQuizStep(${isCorrect ? 1 : 0}, ${addedPts})">
+              ${idx + 1 < questions.length ? tx("Keyingi savol") + " ›" : tx("Natijani ko‘rish") + " 🏆"}
+            </button>
+          `;
+        };
 
-      app.innerHTML = `
-        <div class="hero-card" style="padding:16px">
-          <div style="display:flex;justify-content:space-between;align-items:center">
-            <div>
-              <div style="font-size:12px;opacity:0.85">Sizning joriy o‘rningiz</div>
-              <div style="font-size:22px;font-weight:800">${myRank}-o‘rin • ${state.points} ball</div>
-            </div>
-            <div class="star-badge">✦<br>${myEntry.badge}</div>
-          </div>
-        </div>
-        <div class="section-head"><h2>Peshqadamlar jadvali</h2><div class="ornament">❖</div></div>
-        ${rowsHtml}
-      `;
-    }
-
-    function renderCabinet(app) {
-      updateChrome("Shaxsiy kabinet", "Progress va eslatma sozlamalari", "cabinet", false);
-      const badge = getRankBadge(state.points);
-
-      app.innerHTML = `
-        <div class="hero-card" style="padding:16px">
-          <h2 style="margin:0 0 4px;font-size:19px">${getUserName()}</h2>
-          <p style="margin:0 0 10px;font-size:12.5px;opacity:0.9">Unvon: <strong>${badge}</strong></p>
-          <div class="hero-pills" style="margin-bottom:0">
-            <span class="pill gold">⭐ ${state.points} ball</span>
-            <span class="pill">📖 ${state.readIds.length} ta olim</span>
-            <span class="pill">✅ ${state.correctQ.length} ta to‘g‘ri test</span>
-          </div>
-        </div>
-
-        <div class="content-card">
-          <h3>🔔 Bot eslatma rejimi</h3>
-          <p style="font-size:12.5px;color:var(--text-muted);margin:0 0 8px">
-            Har kuni qisqa qissa va qiziqarli faktlar bilan eslatma olish vaqtini tanlang:
-          </p>
-          <div class="switch-row">
-            <div>
-              <div style="font-weight:700;font-size:13.5px">🌅 Ertalabki eslatma (08:30)</div>
-              <div style="font-size:11.5px;color:var(--text-muted)">Kun hikmati va yangi sahoba hayoti</div>
-            </div>
-            <label class="switch">
-              <input type="checkbox" id="remMorning" ${state.reminders.morning ? 'checked' : ''} />
-              <span class="slider"></span>
-            </label>
-          </div>
-          <div class="switch-row">
-            <div>
-              <div style="font-weight:700;font-size:13.5px">🌙 Kechqurungi eslatma (20:30)</div>
-              <div style="font-size:11.5px;color:var(--text-muted)">Ajib voqea va tezkor savol</div>
-            </div>
-            <label class="switch">
-              <input type="checkbox" id="remEvening" ${state.reminders.evening ? 'checked' : ''} />
-              <span class="slider"></span>
-            </label>
-          </div>
-          <button class="btn-primary" style="margin-top:12px" onclick="saveReminders()">💾 Eslatma sozlamalarini saqlash</button>
-        </div>
-
-        <div class="content-card">
-          <h3>🎨 Ko‘rinish rejimi</h3>
-          <p style="font-size:12.5px;color:var(--text-muted);margin:0 0 10px">
-            Hozirgi rejim: <strong>${state.theme === 'dark' ? 'Kechki (Tungi)' : 'Kunduzgi (Rishton sopoli)'}</strong>
-          </p>
-          <button class="btn-secondary" onclick="document.getElementById('themeBtn').click(); render();">
-            ${state.theme === 'dark' ? '☀️ Kunduzgi rejimga o‘tish' : '🌙 Kechki rejimga o‘tish'}
-          </button>
-        </div>
-      `;
-    }
-
-    window.saveReminders = function() {
-      state.reminders.morning = document.getElementById("remMorning").checked;
-      state.reminders.evening = document.getElementById("remEvening").checked;
-      saveState();
-      if (tg && tg.sendData) {
-        try {
-          tg.sendData(JSON.stringify({ type: "reminders", ...state.reminders }));
-        } catch {}
+        window.nextQuizStep = function (addScore, addPts) {
+          currentView = {
+            type: "quiz",
+            questions: questions,
+            title: view.title,
+            idx: idx + 1,
+            score: score + addScore,
+            earned: earned + addPts
+          };
+          render();
+        };
       }
-      showToast("🔔 Eslatma sozlamalari saqlandi!");
-    };
 
-    // Initial render
-    render();
+      /* ==================== RENDER: RATING ==================== */
+      function renderRating(app) {
+        updateChrome("Umumiy reyting", "Eng faol tolibi ilmlar", "rating", false);
+
+        const myEntry = {
+          name: getUserName() + " (Siz)",
+          points: state.points,
+          badge: getRankBadge(state.points),
+          read: state.readIds.length,
+          isMe: true
+        };
+
+        const board = APP_DATA.leaderboardSamples.concat([myEntry]).sort(function (a, b) {
+          return b.points - a.points;
+        });
+        const myRank = board.findIndex(function (x) { return x.isMe; }) + 1;
+
+        const rowsHtml = board.map(function (u, i) {
+          const medal = i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : String(i + 1);
+          return `
+            <div class="rank-row ${u.isMe ? "me" : ""}">
+              <div style="display:flex;align-items:center;gap:9px;min-width:0">
+                <span class="rank-num">${medal}</span>
+                <div style="min-width:0">
+                  <div style="font-weight:800;font-size:14px;color:var(--text)">${tx(u.name)}</div>
+                  <div style="font-size:11.5px;color:var(--text-muted)">${tx(u.badge)} • ${u.read} ${tx("ta zot o‘qilgan")}</div>
+                </div>
+              </div>
+              <strong style="color:var(--primary);font-size:14px;white-space:nowrap">${u.points} ${tx("ball")}</strong>
+            </div>
+          `;
+        }).join("");
+
+        app.innerHTML = `
+          <div class="hero-card" style="padding:16px">
+            ${shamsaSvg("hero-shamsa-bg")}
+            <div class="hero-top">
+              <div>
+                <div style="font-size:12px;color:#F3DEC0">${tx("Sizning joriy o‘rningiz")}</div>
+                <div class="serif" style="font-size:22px;font-weight:700;margin:2px 0">${myRank}-${tx("o‘rin")} • ${state.points} ${tx("ball")}</div>
+                <div style="font-size:12px;color:#FFE9B2">📖 ${state.readIds.length}/${APP_DATA.scholars.length} ${tx("o‘qildi")}</div>
+              </div>
+              <div class="shamsa-badge">
+                ${shamsaSvg("")}
+                <span>${tx(myEntry.badge)}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-head">
+            <h2>${tx("Peshqadamlar jadvali")}</h2>
+            <div class="ornament">✦</div>
+          </div>
+          ${rowsHtml}
+        `;
+      }
+
+      /* ==================== RENDER: CABINET ==================== */
+      function renderCabinet(app) {
+        updateChrome("Shaxsiy kabinet", "Statistika, sozlamalar va eslatmalar", "cabinet", false);
+        const badge = getRankBadge(state.points);
+
+        app.innerHTML = `
+          <div class="hero-card" style="padding:16px">
+            ${shamsaSvg("hero-shamsa-bg")}
+            <div class="hero-top">
+              <div>
+                <h2 style="margin:0 0 3px;font-size:20px">${tx(getUserName())}</h2>
+                <p style="margin:0 0 8px;font-size:12.5px;color:#F3DEC0">${tx("Unvon")}: <strong>${tx(badge)}</strong></p>
+                <span class="pill gold">🔥 ${state.streak} ${tx("kunlik faollik seriyasi")}</span>
+              </div>
+              <div class="shamsa-badge">
+                ${shamsaSvg("")}
+                <span>${tx(badge)}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-tile">
+              <div class="stat-val">${state.points}</div>
+              <div class="stat-lbl">${tx("Jami ball")}</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-val">${state.readIds.length}/${APP_DATA.scholars.length}</div>
+              <div class="stat-lbl">${tx("O‘qilgan zotlar")}</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-val">${state.correctQ.length}</div>
+              <div class="stat-lbl">${tx("To‘g‘ri test javoblari")}</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-val">${state.wrongQ.length}</div>
+              <div class="stat-lbl">${tx("Qayta ishlashda")}</div>
+            </div>
+          </div>
+
+          <div class="content-card">
+            <h3>🔔 ${tx("Bot eslatma rejimi")}</h3>
+            <p style="font-size:12.5px;color:var(--text-muted);margin:0 0 6px">
+              ${tx("Har kuni qisqa qissa va test bilan eslatma olish vaqtlarini belgilang:")}
+            </p>
+            <div class="switch-row">
+              <div>
+                <div style="font-weight:700;font-size:13.5px">🌅 ${tx("Ertalabki eslatma (08:30)")}</div>
+                <div style="font-size:11.5px;color:var(--text-muted)">${tx("Kun qissasi va yangi sahoba hayoti")}</div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="remMorning" ${state.reminders.morning ? "checked" : ""} />
+                <span class="slider"></span>
+              </label>
+            </div>
+            <div class="switch-row">
+              <div>
+                <div style="font-weight:700;font-size:13.5px">🌙 ${tx("Kechqurungi eslatma (20:30)")}</div>
+                <div style="font-size:11.5px;color:var(--text-muted)">${tx("Ibratli voqea va tezkor sinov")}</div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="remEvening" ${state.reminders.evening ? "checked" : ""} />
+                <span class="slider"></span>
+              </label>
+            </div>
+            <button type="button" class="btn-primary" style="margin-top:12px" onclick="saveReminders()">💾 ${tx("Eslatma sozlamalarini saqlash")}</button>
+          </div>
+
+          <div class="content-card">
+            <h3>⚙️ ${tx("Ilova sozlamalari")}</h3>
+            <div class="setting-pills">
+              <button type="button" class="btn-secondary" onclick="document.getElementById('scriptBtn').click()">
+                🔤 ${state.script === "cyr" ? tx("Lotin alifbosi") : tx("Kirill alifbosi")}
+              </button>
+              <button type="button" class="btn-secondary" onclick="document.getElementById('themeBtn').click()">
+                ${state.theme === "dark" ? "☀️ " + tx("Kunduzgi") : "🌙 " + tx("Kechki")}
+              </button>
+            </div>
+            <button type="button" class="btn-secondary" style="margin-top:9px" onclick="document.getElementById('fsBtn').click()">
+              ${isFullscreen ? "🗗 " + tx("To‘liq ekrandan chiqish") : "⛶ " + tx("To‘liq ekran rejimi")}
+            </button>
+          </div>
+        `;
+      }
+
+      window.saveReminders = function () {
+        state.reminders.morning = document.getElementById("remMorning").checked;
+        state.reminders.evening = document.getElementById("remEvening").checked;
+        saveState();
+        if (tg && typeof tg.sendData === "function") {
+          try {
+            tg.sendData(JSON.stringify({
+              type: "reminders",
+              morning: state.reminders.morning,
+              evening: state.reminders.evening,
+              morning_time: "08:30",
+              evening_time: "20:30"
+            }));
+          } catch (e) {}
+        }
+        showToast("🔔 Eslatma sozlamalari saqlandi!");
+      };
+
+      /* ==================== MASTER RENDER ==================== */
+      function render() {
+        const app = document.getElementById("app");
+        if (currentView.type === "home") renderHome(app);
+        else if (currentView.type === "category") renderCategory(app, currentView.categoryId);
+        else if (currentView.type === "subgroup") renderSubgroup(app, currentView.categoryId, currentView.subgroupId);
+        else if (currentView.type === "scholar") renderScholar(app, currentView.scholarId, currentView.tab || "bio");
+        else if (currentView.type === "tests") renderTestsHub(app);
+        else if (currentView.type === "quiz") renderQuiz(app, currentView);
+        else if (currentView.type === "rating") renderRating(app);
+        else if (currentView.type === "cabinet") renderCabinet(app);
+      }
+
+      /* ==================== BOOT ==================== */
+      applyTheme();
+      applyScriptUI();
+      syncFullscreenIcon();
+      render();
+    })();
   </script>
 </body>
 </html>
